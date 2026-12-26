@@ -264,3 +264,39 @@ export interface HostDashboardData {
   music?: WeddingMusic | null;
   rsvps: WeddingRsvp[];
 }
+
+export type ApplicationStatus = 'pending' | 'created' | 'rejected';
+
+export interface InvitationApplication {
+  id: string;
+  event_type: EventType;
+  celebrant_age: number | null;
+  groom_name: string;
+  groom_name_am: string;
+  bride_name: string | null;
+  bride_name_am: string | null;
+  event_date: string;
+  event_start_time: string;
+  venue_name: string | null;
+  applicant_name: string;
+  applicant_phone: string;
+  applicant_email: string | null;
+  notes: string | null;
+  status: ApplicationStatus;
+  created_wedding_id: string | null;
+  created_at: string;
+  updated_at: string;
+  created_wedding?: {
+    id: string;
+    slug: string;
+    host_dashboard_token: string;
+    status: WeddingStatus;
+    event_type: EventType;
+    groom_name: string;
+    bride_name: string;
+    groom_name_am: string | null;
+    bride_name_am: string | null;
+    wedding_title: string;
+    wedding_date: string;
+  } | null;
+}

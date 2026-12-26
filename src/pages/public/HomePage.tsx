@@ -36,6 +36,12 @@ export function HomePage() {
           <div className="flex items-center gap-2.5">
             <LanguageSwitcher variant="admin" />
             <Link
+              to="/apply"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs sm:text-sm font-semibold text-amber-900 hover:bg-amber-100 transition-colors"
+            >
+              <span>{t.home.applyCta}</span>
+            </Link>
+            <Link
               to="/admin"
               className="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-stone-800 transition-colors"
             >
@@ -78,11 +84,17 @@ export function HomePage() {
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
-                to="/admin"
+                to="/apply"
                 className="inline-flex items-center gap-2 rounded-full bg-amber-700 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-amber-900/15 hover:bg-amber-800 transition-colors"
               >
-                <span>{t.home.openAdminDashboard}</span>
+                <span>{t.home.applyCta}</span>
                 <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/admin"
+                className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-6 py-3.5 text-sm font-semibold text-stone-800 hover:bg-stone-50 transition-colors"
+              >
+                <span>{t.home.openAdminDashboard}</span>
               </Link>
             </div>
           </motion.div>

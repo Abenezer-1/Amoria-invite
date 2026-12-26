@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
+  ClipboardList,
   Heart,
   LayoutDashboard,
   LogOut,
@@ -29,6 +30,7 @@ export function AdminLayout() {
 
   const navItems = [
     { to: '/admin', label: t.admin.navDashboard, icon: LayoutDashboard, end: true },
+    { to: '/admin/applications', label: t.admin.navApplications, icon: ClipboardList, end: false },
     { to: '/admin/weddings/new', label: t.admin.navCreateWedding, icon: PlusCircle, end: false },
     { to: '/admin/rsvps', label: t.admin.navRsvps, icon: Users, end: false },
   ];

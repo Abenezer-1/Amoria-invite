@@ -220,3 +220,48 @@ export const rsvpSubmissionSchema = z.object({
 });
 
 export type RsvpSubmissionValues = z.infer<typeof rsvpSubmissionSchema>;
+
+export const clientApplicationSchema = z
+  .object({
+    event_type: z.enum(['wedding', 'birthday']).default('wedding'),
+    celebrant_age: z
+      .union([z.coerce.number().int().min(1).max(150), z.nan(), z.null()])
+      .optional()
+      .transform((v) => (typeof v === 'number' && !Number.isNaN(v) ? v : null)),
+    groom_name: z.string().trim().min(1, 'Name (English) is required').max(120),
+    groom_name_am: z.string().trim().min(1, 'Name (Amharic) is required').max(120),
+    bride_name: z.string().trim().max(120).optional().or(z.literal('')),
+    bride_name_am: z.string().trim().max(120).optional().or(z.literal('')),
+    event_date: z.string().min(1, 'Event date is required'),
+    event_start_time: z.string().min(1, 'Start time is required').default('10:00'),
+    venue_name: z.string().trim().max(180).optional().or(z.literal('')),
+    applicant_name: z.string().trim().min(2, 'Your name is required').max(120),
+    applicant_phone: z.string().trim().min(6, 'Phone number is required').max(40),
+    applicant_email: z
+      .string()
+      .trim()
+      .email('Please enter a valid email address')
+      .optional()
+      .or(z.literal('')),
+    notes: z.string().trim().max(1000).optional().or(z.literal('')),
+  })
+  .superRefine((val, ctx) => {
+    if (val.event_type === 'wedding') {
+      if (!val.bride_name || val.bride_name.trim().length === 0) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['bride_name'],
+          message: "Bride's English name is required",
+        });
+      }
+      if (!val.bride_name_am || val.bride_name_am.trim().length === 0) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['bride_name_am'],
+          message: "Bride's Amharic name is required",
+        });
+      }
+    }
+  });
+
+export type ClientApplicationValues = z.infer<typeof clientApplicationSchema>;

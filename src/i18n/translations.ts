@@ -36,6 +36,7 @@ export interface TranslationDictionary {
     heroTitle: string;
     heroSubtitle: string;
     openAdminDashboard: string;
+    applyCta: string;
     themesEyebrow: string;
     themesTitle: string;
     footerText: string;
@@ -47,6 +48,52 @@ export interface TranslationDictionary {
       title: string;
       desc: string;
     }[];
+  };
+  apply: {
+    pageTitle: string;
+    pageSubtitle: string;
+    eventDetailsTitle: string;
+    contactDetailsTitle: string;
+    venueLabel: string;
+    venuePlaceholder: string;
+    applicantNameLabel: string;
+    applicantNamePlaceholder: string;
+    applicantPhoneLabel: string;
+    applicantPhonePlaceholder: string;
+    applicantEmailLabel: string;
+    applicantEmailPlaceholder: string;
+    notesLabel: string;
+    notesPlaceholder: string;
+    submitButton: string;
+    submittingButton: string;
+    submitSuccessTitle: string;
+    submitSuccessBody: string;
+    submitAnother: string;
+    backHome: string;
+    adminTitle: string;
+    adminSubtitle: string;
+    filterAll: string;
+    filterPending: string;
+    filterCreated: string;
+    filterRejected: string;
+    statusPending: string;
+    statusCreated: string;
+    statusRejected: string;
+    createAction: string;
+    creatingAction: string;
+    rejectAction: string;
+    openEditorAction: string;
+    shareLinksAction: string;
+    createdSuccessToast: string;
+    rejectedToast: string;
+    deletedToast: string;
+    emptyTitle: string;
+    emptyBody: string;
+    submittedOn: string;
+    contactInfo: string;
+    notesHeading: string;
+    deleteConfirmTitle: string;
+    deleteConfirmDesc: string;
   };
   invitation: {
     youAreInvited: string;
@@ -124,6 +171,7 @@ export interface TranslationDictionary {
     navDashboard: string;
     navCreateWedding: string;
     navRsvps: string;
+    navApplications: string;
     signedInAs: string;
     administratorFallback: string;
     signOut: string;
@@ -485,6 +533,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       heroSubtitle:
         'ያልተገደቡ የጥንዶች ሰርጎችን ከአንድ ማዕከላዊ ስቱዲዮ ያስተዳድሩ። እያንዳንዱ የታተመ ሰርግ የራሱ ልዩ ንድፍ፣ የፖስታ መክፈቻ፣ የቀን መቁጠሪያ፣ የፎቶ ማዕከል፣ ካርታ፣ ሙዚቃ እና የእንግዶች መልስ (RSVP) ይኖረዋል።',
       openAdminDashboard: 'የአስተዳዳሪ ዳሽቦርድ ክፈት',
+      applyCta: 'ለጥሪ ያመልክቱ',
       themesEyebrow: 'የተመረጡ ንድፎች',
       themesTitle: 'ለሰርግ እና ለልደት የተዘጋጁ ልዩ የጥሪ ገጽታዎች',
       footerText: 'AMORIA የሰርግ እና የልደት ዲጂታል ጥሪ መድረክ',
@@ -577,6 +626,54 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         },
       ],
     },
+    apply: {
+      pageTitle: 'የዲጂታል ጥሪ ማመልከቻ',
+      pageSubtitle:
+        'የሰርግ ወይም የልደት በዓል ዲጂታል ጥሪ እንዲዘጋጅልዎ መሠረታዊ መረጃዎችን እዚህ ያስገቡ። አስተዳዳሪያችን ጥያቄዎን ከገመገመ በኋላ የጥሪ ሊንኩን እና የግል ዳሽቦርድዎን ይልክልዎታል።',
+      eventDetailsTitle: 'የዝግጅቱ መሠረታዊ መረጃ',
+      contactDetailsTitle: 'የአመልካች የመገኛ አድራሻ',
+      venueLabel: 'የቦታው ስም / ከተማ (አማራጭ)',
+      venuePlaceholder: 'ለምሳሌ፡ አዲስ አበባ፣ ቦሌ',
+      applicantNameLabel: 'የአመልካች ሙሉ ስም',
+      applicantNamePlaceholder: 'ለምሳሌ፡ አበበ ከበደ',
+      applicantPhoneLabel: 'ስልክ ቁጥር',
+      applicantPhonePlaceholder: '+251 9XX XXX XXX',
+      applicantEmailLabel: 'ኢሜይል (አማራጭ)',
+      applicantEmailPlaceholder: 'name@example.com',
+      notesLabel: 'ተጨማሪ ማስታወሻ (አማራጭ)',
+      notesPlaceholder: 'የሚፈልጉት ቀለም፣ ንድፍ ወይም ልዩ መረጃ ካለ ይጻፉ...',
+      submitButton: 'ማመልከቻውን ላክ',
+      submittingButton: 'በመላክ ላይ...',
+      submitSuccessTitle: 'ማመልከቻዎ በተሳካ ሁኔታ ተልኳል!',
+      submitSuccessBody:
+        'እናመሰግናለን! አስተዳዳሪያችን መረጃውን ከገመገመ በኋላ የጥሪ ሊንክዎን እና የግል መከታተያ ዳሽቦርድዎን ያዘጋጅልዎታል።',
+      submitAnother: 'ሌላ ማመልከቻ ላክ',
+      backHome: 'ወደ መነሻ ተመለስ',
+      adminTitle: 'የደንበኞች የጥሪ ጥያቄዎች',
+      adminSubtitle: 'ከደንበኞች የቀረቡ የሰርግ እና የልደት ጥሪ ማመልከቻዎችን ይገምግሙ እና በአንድ ጠቅታ ይፍጠሩ።',
+      filterAll: 'ሁሉም',
+      filterPending: 'በመጠባበቅ ላይ',
+      filterCreated: 'የተፈጠሩ',
+      filterRejected: 'ውድቅ የተደረጉ',
+      statusPending: 'በመጠባበቅ ላይ',
+      statusCreated: 'ተፈጥሯል',
+      statusRejected: 'ውድቅ የተደረገ',
+      createAction: 'ጥሪውን ፍጠር',
+      creatingAction: 'በመፍጠር ላይ...',
+      rejectAction: 'ውድቅ አድርግ',
+      openEditorAction: 'አርትዕ',
+      shareLinksAction: 'ሊንኮችን አጋራ',
+      createdSuccessToast: 'ጥሪው ተፈጥሯል! አሁን የጥሪ እና የዳሽቦርድ ሊንኮችን ማጋራት ይችላሉ።',
+      rejectedToast: 'ጥያቄው ውድቅ ተደርጓል።',
+      deletedToast: 'ጥያቄው ተሰርዟል።',
+      emptyTitle: 'ምንም የደንበኛ ጥያቄ የለም',
+      emptyBody: 'ደንበኞች በ /apply ገጽ ሲያመለክቱ ጥያቄዎቻቸው እዚህ ይታያሉ።',
+      submittedOn: 'የቀረበበት ቀን',
+      contactInfo: 'የመገኛ አድራሻ',
+      notesHeading: 'ማስታወሻ',
+      deleteConfirmTitle: 'ጥያቄውን ሰርዝ?',
+      deleteConfirmDesc: 'ይህን የደንበኛ ማመልከቻ እስከመጨረሻው መሰረዝ ይፈልጋሉ?',
+    },
     invitation: {
       youAreInvited: 'ተጋብዘዋል',
       openInvitation: 'ጥሪውን ይክፈቱ',
@@ -660,6 +757,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       navDashboard: 'ዳሽቦርድ',
       navCreateWedding: 'አዲስ ሰርግ ፍጠር',
       navRsvps: 'የRSVP መልሶች',
+      navApplications: 'የደንበኞች ጥያቄዎች',
       signedInAs: 'የገቡት በ',
       administratorFallback: 'አስተዳዳሪ',
       signOut: 'ውጣ',
@@ -1056,6 +1154,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       heroSubtitle:
         'Manage unlimited couples from one secure studio. Every published wedding receives its own bespoke design, interactive envelope opening, live countdown, photo gallery, maps, music, and private RSVP tracking.',
       openAdminDashboard: 'Open Admin Dashboard',
+      applyCta: 'Request an Invitation',
       themesEyebrow: 'Curated Aesthetics',
       themesTitle: 'Signature Wedding & Birthday Themes',
       footerText: 'AMORIA Digital Wedding & Birthday Invitation Platform',
@@ -1160,6 +1259,56 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         },
       ],
     },
+    apply: {
+      pageTitle: 'Request Your Digital Invitation',
+      pageSubtitle:
+        'Fill in the essential details for your wedding or birthday event. Once our team reviews your request, your live invitation link and private host dashboard will be created and shared with you.',
+      eventDetailsTitle: 'Essential Event Details',
+      contactDetailsTitle: 'Applicant Contact Details',
+      venueLabel: 'Venue / City (Optional)',
+      venuePlaceholder: 'e.g., Skylight Hotel, Addis Ababa',
+      applicantNameLabel: 'Your Full Name',
+      applicantNamePlaceholder: 'e.g., Abebe Kebede',
+      applicantPhoneLabel: 'Phone Number',
+      applicantPhonePlaceholder: '+251 9XX XXX XXX',
+      applicantEmailLabel: 'Email Address (Optional)',
+      applicantEmailPlaceholder: 'name@example.com',
+      notesLabel: 'Additional Notes (Optional)',
+      notesPlaceholder: 'Preferred theme style, color palette, or special instructions...',
+      submitButton: 'Submit Application',
+      submittingButton: 'Submitting...',
+      submitSuccessTitle: 'Application Submitted!',
+      submitSuccessBody:
+        'Thank you! Our admin will review your details and send you your shareable invitation link and private hospitality dashboard.',
+      submitAnother: 'Submit Another Request',
+      backHome: 'Back to Home',
+      adminTitle: 'Client Invitation Requests',
+      adminSubtitle:
+        'Review incoming wedding and birthday applications and create live invitations with one click.',
+      filterAll: 'All',
+      filterPending: 'Pending',
+      filterCreated: 'Created',
+      filterRejected: 'Rejected',
+      statusPending: 'Pending',
+      statusCreated: 'Created',
+      statusRejected: 'Rejected',
+      createAction: 'Create Invite',
+      creatingAction: 'Creating...',
+      rejectAction: 'Reject',
+      openEditorAction: 'Edit Details',
+      shareLinksAction: 'Share Links',
+      createdSuccessToast:
+        'Invitation created and published! You can now share both the invite and host dashboard links.',
+      rejectedToast: 'Application marked as rejected.',
+      deletedToast: 'Application deleted.',
+      emptyTitle: 'No client requests yet',
+      emptyBody: 'When clients submit the public application form at /apply, their requests will appear here.',
+      submittedOn: 'Submitted',
+      contactInfo: 'Contact',
+      notesHeading: 'Notes',
+      deleteConfirmTitle: 'Delete Application?',
+      deleteConfirmDesc: 'Permanently remove this client application request?',
+    },
     invitation: {
       youAreInvited: 'You Are Invited',
       openInvitation: 'Open Invitation',
@@ -1243,6 +1392,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       navDashboard: 'Dashboard',
       navCreateWedding: 'Create Wedding',
       navRsvps: 'RSVP Responses',
+      navApplications: 'Client Requests',
       signedInAs: 'Signed in as',
       administratorFallback: 'Administrator',
       signOut: 'Sign Out',
