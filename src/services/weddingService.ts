@@ -166,9 +166,6 @@ export async function getPublishedWeddingBySlug(
   }
 
   const typedWedding = wedding as Wedding;
-  if (typedWedding.expires_at && new Date(typedWedding.expires_at) <= new Date()) {
-    return null;
-  }
 
   const [{ data: photos }, { data: events }, { data: musicList }] = await Promise.all([
     supabase
