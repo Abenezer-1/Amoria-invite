@@ -1,9 +1,7 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
-  ArrowLeft,
   Calendar,
   CheckCircle2,
   Heart,
@@ -99,24 +97,17 @@ export function ApplyPage() {
     <div className="min-h-screen bg-[#faf7f2] text-stone-900">
       <header className="border-b border-stone-200/70 bg-white/85 backdrop-blur-md sticky top-0 z-30">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <Link to="/" className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-700 text-white">
               <Heart className="h-4 w-4 fill-current" />
             </div>
             <span className="font-royal-display text-xl sm:text-2xl font-bold tracking-tight">
               {t.common.brandName}
             </span>
-          </Link>
+          </div>
 
           <div className="flex items-center gap-2.5">
             <LanguageSwitcher variant="admin" />
-            <Link
-              to="/"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">{t.apply.backHome}</span>
-            </Link>
           </div>
         </div>
       </header>
@@ -145,12 +136,6 @@ export function ApplyPage() {
               >
                 {t.apply.submitAnother}
               </button>
-              <Link
-                to="/"
-                className="rounded-xl border border-stone-200 bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-stone-700 hover:bg-stone-50"
-              >
-                {t.apply.backHome}
-              </Link>
             </div>
           </div>
         ) : (

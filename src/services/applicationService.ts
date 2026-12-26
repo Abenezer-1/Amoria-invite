@@ -71,6 +71,29 @@ export async function listClientApplications(): Promise<InvitationApplication[]>
   return (data ?? []) as InvitationApplication[];
 }
 
+export const APPLICATIONS_UPDATED_EVENT = 'amoria:applications-updated';
+
+function notifyApplicationsUpdated() {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(APPLICATIONS_UPDATED_EVENT));
+  }
+}
+
+export async function getPendingApplicationsCount(): Promise<number> {
+  assertSupabaseConfigured();
+
+  const { count, error } = await supabase
+    .from('invitation_applications')
+    .select('*', { count: 'exact', head: true })
+    .eq('status', 'pending');
+
+  if (error) {
+    return 0;
+  }
+
+  return count ?? 0;
+}
+
 export async function rejectClientApplication(applicationId: string): Promise<void> {
   assertSupabaseConfigured();
 
@@ -82,6 +105,7 @@ export async function rejectClientApplication(applicationId: string): Promise<vo
   if (error) {
     throw new Error(`Failed to reject application: ${error.message}`);
   }
+  notifyApplicationsUpdated();
 }
 
 export async function deleteClientApplication(applicationId: string): Promise<void> {
@@ -95,6 +119,7 @@ export async function deleteClientApplication(applicationId: string): Promise<vo
   if (error) {
     throw new Error(`Failed to delete application: ${error.message}`);
   }
+  notifyApplicationsUpdated();
 }
 
 export async function createInvitationFromApplication(
@@ -196,6 +221,8 @@ export async function createInvitationFromApplication(
       `Invitation created, but failed to update request status: ${updateErr.message}`
     );
   }
+
+  notifyApplicationsUpdated();
 
   return created;
 }
