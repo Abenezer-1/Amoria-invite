@@ -20,7 +20,12 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
 function isAmharicDefaultRoute(pathname: string): boolean {
-  return pathname.startsWith('/w/') || pathname.startsWith('/host/');
+  return (
+    pathname.startsWith('/w/') ||
+    pathname.startsWith('/host/') ||
+    pathname === '/apply' ||
+    pathname.startsWith('/apply/')
+  );
 }
 
 function getRouteDefaultLocale(pathname: string): Locale {

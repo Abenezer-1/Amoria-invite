@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useCallback, useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   ClipboardList,
   Heart,
@@ -10,6 +10,11 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import {
+  APPLICATIONS_UPDATED_EVENT,
+  getPendingApplicationsCount,
+} from '@/services/applicationService';
+import { isSupabaseConfigured } from '@/services/supabase/client';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { useToast } from '@/context/ToastContext';
@@ -20,7 +25,31 @@ export function AdminLayout() {
   const { t } = useLanguage();
   const { showToast } = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [pendingApplicationsCount, setPendingApplicationsCount] = useState(0);
+
+  const refreshPendingCount = useCallback(async () => {
+    if (!isSupabaseConfigured) return;
+    try {
+      const count = await getPendingApplicationsCount();
+      setPendingApplicationsCount(count);
+    } catch {
+      // Ignore badge fetch errors
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshPendingCount();
+  }, [location.pathname, refreshPendingCount]);
+
+  useEffect(() => {
+    const handler = () => {
+      refreshPendingCount();
+    };
+    window.addEventListener(APPLICATIONS_UPDATED_EVENT, handler);
+    return () => window.removeEventListener(APPLICATIONS_UPDATED_EVENT, handler);
+  }, [refreshPendingCount]);
 
   const handleSignOut = async () => {
     await signOut();
@@ -29,10 +58,16 @@ export function AdminLayout() {
   };
 
   const navItems = [
-    { to: '/admin', label: t.admin.navDashboard, icon: LayoutDashboard, end: true },
-    { to: '/admin/applications', label: t.admin.navApplications, icon: ClipboardList, end: false },
-    { to: '/admin/weddings/new', label: t.admin.navCreateWedding, icon: PlusCircle, end: false },
-    { to: '/admin/rsvps', label: t.admin.navRsvps, icon: Users, end: false },
+    { to: '/admin', label: t.admin.navDashboard, icon: LayoutDashboard, end: true, badge: 0 },
+    {
+      to: '/admin/applications',
+      label: t.admin.navApplications,
+      icon: ClipboardList,
+      end: false,
+      badge: pendingApplicationsCount,
+    },
+    { to: '/admin/weddings/new', label: t.admin.navCreateWedding, icon: PlusCircle, end: false, badge: 0 },
+    { to: '/admin/rsvps', label: t.admin.navRsvps, icon: Users, end: false, badge: 0 },
   ];
 
   const renderNav = (onClickItem?: () => void) => (
@@ -46,15 +81,22 @@ export function AdminLayout() {
             end={item.end}
             onClick={onClickItem}
             className={({ isActive }) =>
-              `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+              `flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                 isActive
                   ? 'bg-amber-50 text-amber-900 border border-amber-200/80 shadow-2xs'
                   : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
               }`
             }
           >
-            <Icon className="h-4 w-4 shrink-0" />
-            <span>{item.label}</span>
+            <span className="flex items-center gap-3 min-w-0">
+              <Icon className="h-4 w-4 shrink-0" />
+              <span className="truncate">{item.label}</span>
+            </span>
+            {item.badge > 0 && (
+              <span className="inline-flex min-w-5 h-5 items-center justify-center rounded-full bg-amber-700 px-1.5 text-[11px] font-bold text-white">
+                {item.badge}
+              </span>
+            )}
           </NavLink>
         );
       })}
