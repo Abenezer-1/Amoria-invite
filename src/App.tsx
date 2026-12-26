@@ -11,6 +11,14 @@ import { HomePage } from '@/pages/public/HomePage';
 import { PublicInvitationPage } from '@/pages/public/PublicInvitationPage';
 import { NotFoundPage } from '@/pages/public/NotFoundPage';
 
+const ApplyPage = lazy(() =>
+  import('@/pages/public/ApplyPage').then((m) => ({ default: m.ApplyPage }))
+);
+const ApplicationsPage = lazy(() =>
+  import('@/pages/admin/ApplicationsPage').then((m) => ({
+    default: m.ApplicationsPage,
+  }))
+);
 const AdminLoginPage = lazy(() =>
   import('@/pages/admin/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage }))
 );
@@ -55,6 +63,7 @@ export function App() {
                 {/* Public Routes */}
                 <Route element={<PublicLayout />}>
                   <Route path="/" element={<HomePage />} />
+                  <Route path="/apply" element={<ApplyPage />} />
                   <Route path="/w/:slug" element={<PublicInvitationPage />} />
                   <Route path="/host/:token" element={<HostDashboardPage />} />
                 </Route>
@@ -82,6 +91,7 @@ export function App() {
                   }
                 >
                   <Route index element={<AdminDashboardPage />} />
+                  <Route path="applications" element={<ApplicationsPage />} />
                   <Route path="weddings/new" element={<WeddingEditorPage />} />
                   <Route path="weddings/:id/edit" element={<WeddingEditorPage />} />
                   <Route path="rsvps" element={<RsvpManagementPage />} />
