@@ -92,6 +92,13 @@ export interface TranslationDictionary {
     submittedOn: string;
     contactInfo: string;
     notesHeading: string;
+    promoBadge: string;
+    promoTitle: string;
+    promoInviteTitle: string;
+    promoInviteDesc: string;
+    promoDashboardTitle: string;
+    promoDashboardDesc: string;
+    promoTapToZoom: string;
     deleteConfirmTitle: string;
     deleteConfirmDesc: string;
   };
@@ -629,7 +636,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     apply: {
       pageTitle: 'የዲጂታል ጥሪ ማመልከቻ',
       pageSubtitle:
-        'የሰርግ ወይም የልደት በዓል ዲጂታል ጥሪ እንዲዘጋጅልዎ መሠረታዊ መረጃዎችን እዚህ ያስገቡ። አስተዳዳሪያችን ጥያቄዎን ከገመገመ በኋላ የጥሪ ሊንኩን እና የግል ዳሽቦርድዎን ይልክልዎታል።',
+        'የሰርግ ወይም የልደት በዓል ዲጂታል ጥሪ እንዲዘጋጅልዎ መሠረታዊ መረጃዎችን እዚህ ያስገቡ። አስተዳዳሪያችን ጥያቄዎን ከገመገመ በኋላ የጥሪ ሊንኩን እና የግል ዳሽቦርድዎን ይልክልዎታል፤ የተቀሩትን ሙሉ መረጃዎች (ፎቶዎች፣ ሙዚቃ፣ ቦታዎች፣ መልዕክቶች እና ንድፍ) በራስዎ የግል ዳሽቦርድ «ቅንብሮች» (Settings) ውስጥ መሙላትና ማስተካከል ይችላሉ።',
       eventDetailsTitle: 'የዝግጅቱ መሠረታዊ መረጃ',
       contactDetailsTitle: 'የአመልካች የመገኛ አድራሻ',
       venueLabel: 'የቦታው ስም / ከተማ (አማራጭ)',
@@ -646,7 +653,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       submittingButton: 'በመላክ ላይ...',
       submitSuccessTitle: 'ማመልከቻዎ በተሳካ ሁኔታ ተልኳል!',
       submitSuccessBody:
-        'እናመሰግናለን! አስተዳዳሪያችን መረጃውን ከገመገመ በኋላ የጥሪ ሊንክዎን እና የግል መከታተያ ዳሽቦርድዎን ያዘጋጅልዎታል።',
+        'እናመሰግናለን! አስተዳዳሪያችን መረጃውን ከገመገመ በኋላ የጥሪ ሊንክዎን እና የግል መከታተያ ዳሽቦርድዎን ይልክልዎታል። ዳሽቦርድዎን ሲያገኙ የተቀሩትን ሙሉ መረጃዎች በራስዎ የዳሽቦርድ «ቅንብሮች» (Settings) በኩል መሙላት ይችላሉ።',
       submitAnother: 'ሌላ ማመልከቻ ላክ',
       backHome: 'ወደ መነሻ ተመለስ',
       adminTitle: 'የደንበኞች የጥሪ ጥያቄዎች',
@@ -671,6 +678,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       submittedOn: 'የቀረበበት ቀን',
       contactInfo: 'የመገኛ አድራሻ',
       notesHeading: 'ማስታወሻ',
+      promoBadge: 'የሚያገኙት ዲጂታል አገልግሎት',
+      promoTitle: 'ዘመናዊ የጥሪ ካርድ እና የግል መከታተያ ዳሽቦርድ',
+      promoInviteTitle: 'ውብ የዲጂታል ጥሪ ካርድ',
+      promoInviteDesc: 'በአማርኛና በእንግሊዝኛ፣ ከሙዚቃ፣ ፎቶ፣ ካርታ እና የQR ኮድ ጋር።',
+      promoDashboardTitle: 'የግል የእንግዶች መከታተያ ዳሽቦርድ',
+      promoDashboardDesc: 'የእንግዶችን መልስ (RSVP) ይከታተሉ፣ የጥሪውን ይዘትና ሙዚቃ በራስዎ ያስተካክሉ።',
+      promoTapToZoom: 'ለማጉላት ይንኩ',
       deleteConfirmTitle: 'ጥያቄውን ሰርዝ?',
       deleteConfirmDesc: 'ይህን የደንበኛ ማመልከቻ እስከመጨረሻው መሰረዝ ይፈልጋሉ?',
     },
@@ -1262,7 +1276,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     apply: {
       pageTitle: 'Request Your Digital Invitation',
       pageSubtitle:
-        'Fill in the essential details for your wedding or birthday event. Once our team reviews your request, your live invitation link and private host dashboard will be created and shared with you.',
+        'Fill in the essential details for your wedding or birthday event. Once our team reviews your request, your live invitation link and private host dashboard will be created and shared with you—where you can fill in and customize all remaining details (photos, music, locations, messages, and design) yourself using the dashboard Settings.',
       eventDetailsTitle: 'Essential Event Details',
       contactDetailsTitle: 'Applicant Contact Details',
       venueLabel: 'Venue / City (Optional)',
@@ -1279,7 +1293,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       submittingButton: 'Submitting...',
       submitSuccessTitle: 'Application Submitted!',
       submitSuccessBody:
-        'Thank you! Our admin will review your details and send you your shareable invitation link and private hospitality dashboard.',
+        'Thank you! Our admin will review your details and send you your shareable invitation link and private invitor dashboard, where you can fill in all remaining invitation details yourself through the dashboard Settings.',
       submitAnother: 'Submit Another Request',
       backHome: 'Back to Home',
       adminTitle: 'Client Invitation Requests',
@@ -1306,6 +1320,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       submittedOn: 'Submitted',
       contactInfo: 'Contact',
       notesHeading: 'Notes',
+      promoBadge: 'What You Will Receive',
+      promoTitle: 'Interactive Digital Invitation & Private Host Dashboard',
+      promoInviteTitle: 'Bespoke Digital Invitation',
+      promoInviteDesc: 'Amharic & English card with music, gallery, map, RSVP & QR code.',
+      promoDashboardTitle: 'Private Invitor Dashboard',
+      promoDashboardDesc: 'Track guest RSVPs live and customize all details in Dashboard Settings.',
+      promoTapToZoom: 'Tap to preview',
       deleteConfirmTitle: 'Delete Application?',
       deleteConfirmDesc: 'Permanently remove this client application request?',
     },
