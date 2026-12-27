@@ -651,19 +651,29 @@ export function WeddingInvitationView({
 
               <div className="pt-4 flex flex-col items-center">
                 <div
-                  className="inline-flex flex-col items-center gap-2.5 rounded-2xl border bg-white p-4 shadow-sm"
+                  className="inline-flex max-w-xs flex-col items-center gap-3 rounded-2xl border bg-white p-4 shadow-sm"
                   style={{ borderColor: `${theme.primaryColor}35` }}
                 >
                   <QRCodeSVG
-                    value={`${pairLabel}\n${formattedDate}`}
+                    value="https://amoria-wedding.vercel.app/apply"
                     size={128}
                     level="M"
                     bgColor="#ffffff"
                     fgColor="#1c1917"
                   />
-                  <div className="text-center leading-tight">
-                    <p className="text-xs font-semibold text-stone-800">{pairLabel}</p>
-                    <p className="text-[11px] text-stone-500 mt-0.5">{formattedDate}</p>
+                  <div className="text-center leading-relaxed space-y-1.5">
+                    <p className="text-xs font-medium text-stone-700">
+                      {t.invitation.applyQrPrompt}
+                    </p>
+                    <a
+                      href="https://amoria-wedding.vercel.app/apply"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block text-xs font-semibold underline break-all"
+                      style={{ color: theme.primaryColor }}
+                    >
+                      https://amoria-wedding.vercel.app/apply
+                    </a>
                   </div>
                 </div>
               </div>

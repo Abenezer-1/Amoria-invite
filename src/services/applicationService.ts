@@ -24,7 +24,7 @@ export async function submitClientApplication(
     ? phoneCheck.e164
     : `${values.applicant_phone_country}${values.applicant_phone.trim()}`;
 
-  const { error } = await supabase.from('invitation_applications').insert({
+  const payload = {
     event_type: values.event_type,
     celebrant_age: isBirthday ? values.celebrant_age ?? null : null,
     groom_name: values.groom_name.trim(),
@@ -38,12 +38,25 @@ export async function submitClientApplication(
     applicant_phone: formattedPhone,
     applicant_email: values.applicant_email?.trim() || null,
     notes: values.notes?.trim() || null,
+  };
+
+  const { error } = await supabase.from('invitation_applications').insert({
+    ...payload,
     status: 'pending',
     created_wedding_id: null,
   });
 
   if (error) {
     throw new Error(`Unable to submit application: ${error.message}`);
+  }
+
+  // Send email notification via Supabase Edge Function (non-blocking if not yet deployed)
+  try {
+    await supabase.functions.invoke('notify-application', {
+      body: payload,
+    });
+  } catch (notifyErr) {
+    console.warn('Email notification failed:', notifyErr);
   }
 }
 

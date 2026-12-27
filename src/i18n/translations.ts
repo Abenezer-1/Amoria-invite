@@ -166,6 +166,7 @@ export interface TranslationDictionary {
     previewRsvpNotice: string;
     defaultThankYou: string;
     replayEnvelope: string;
+    applyQrPrompt: string;
     nowPlaying: string;
     paused: string;
     defaultMusicTitle: string;
@@ -758,6 +759,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       previewRsvpNotice: 'የቅድመ እይታ ሁኔታ፡ መልሶች እዚህ አይመዘገቡም።',
       defaultThankYou: 'በምስጋና እና በፍቅር',
       replayEnvelope: 'የመክፈቻውን ትዕይንት እንደገና ይመልከቱ',
+      applyQrPrompt:
+        'ለሰርግ ወይም ለልደት በዓል የዲጂታል ጥሪ ማዘጋጀት ከፈለጉ፣ ይህን QR ኮድ ይቃኙ ወይም ከታች ያለውን ሊንክ ይጫኑ።',
       nowPlaying: 'በመጫወት ላይ',
       paused: 'ቆሟል',
       defaultMusicTitle: 'የሰርግ ሙዚቃ',
@@ -1400,6 +1403,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       previewRsvpNotice: 'Preview Mode: Form submissions are simulated here.',
       defaultThankYou: 'With love & gratitude',
       replayEnvelope: 'Replay Opening Animation',
+      applyQrPrompt:
+        'If you want to create an invitation for a wedding or birthday, you can scan the QR code or click on this link:',
       nowPlaying: 'Now Playing',
       paused: 'Paused',
       defaultMusicTitle: 'Wedding Soundtrack',
