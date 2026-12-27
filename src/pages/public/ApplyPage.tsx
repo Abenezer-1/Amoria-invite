@@ -24,6 +24,7 @@ import { useToast } from '@/context/ToastContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import { SupabaseConfigBanner } from '@/components/common/SupabaseConfigBanner';
+import { DecorativeDivider } from '@/components/invitation/DecorativeOrnament';
 import { COUNTRY_PHONE_OPTIONS, getCountryPhoneOption } from '@/utils/phone';
 import type { EventType } from '@/types/wedding';
 
@@ -130,10 +131,16 @@ export function ApplyPage() {
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
               <CheckCircle2 className="h-8 w-8" />
             </div>
-            <div className="space-y-2">
-              <h1 className="font-royal-display text-2xl sm:text-3xl font-bold text-stone-900">
+            <div className="space-y-3">
+              <h1 className="font-royal-display text-3xl sm:text-4xl font-bold bg-gradient-to-r from-stone-900 via-amber-800 to-stone-900 bg-clip-text text-transparent">
                 {t.apply.submitSuccessTitle}
               </h1>
+              <DecorativeDivider
+                variant="floral-gold"
+                primaryColor="#b45309"
+                secondaryColor="#d97706"
+                className="py-1"
+              />
               <p className="text-sm sm:text-base text-stone-600 max-w-lg mx-auto leading-relaxed">
                 {t.apply.submitSuccessBody}
               </p>
@@ -150,25 +157,36 @@ export function ApplyPage() {
           </div>
         ) : (
           <div className="space-y-6">
-            <div className="text-center space-y-2">
-              <h1 className="font-royal-display text-3xl sm:text-4xl font-bold text-stone-900">
+            <div className="text-center space-y-3 pt-1">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/70 bg-amber-50/90 px-3.5 py-1 text-[11px] font-semibold tracking-wide text-amber-900 shadow-2xs">
+                <Sparkles className="h-3 w-3 text-amber-700" />
+                {t.common.brandName}
+              </span>
+              <h1 className="font-royal-display text-3xl sm:text-5xl font-bold tracking-tight bg-gradient-to-r from-stone-900 via-amber-800 to-stone-900 bg-clip-text text-transparent leading-tight">
                 {t.apply.pageTitle}
               </h1>
-              <p className="text-sm sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed">
+              <DecorativeDivider
+                variant="floral-gold"
+                primaryColor="#b45309"
+                secondaryColor="#d97706"
+                className="py-1"
+              />
+              <p className="font-editorial-body text-sm sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed">
                 {t.apply.pageSubtitle}
               </p>
             </div>
 
             {/* Interactive Promotional Showcase */}
             <section className="rounded-3xl border border-amber-200/80 bg-gradient-to-br from-white via-amber-50/40 to-stone-100/70 p-5 sm:p-7 shadow-sm space-y-5 overflow-hidden">
-              <div className="text-center space-y-1.5">
+              <div className="text-center space-y-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/70 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-900">
                   <Sparkles className="h-3 w-3" />
                   {t.apply.promoBadge}
                 </span>
-                <h2 className="font-royal-display text-xl sm:text-2xl font-bold text-stone-900">
+                <h2 className="font-royal-display text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
                   {t.apply.promoTitle}
                 </h2>
+                <div className="mx-auto h-0.5 w-16 rounded-full bg-gradient-to-r from-transparent via-amber-500 to-transparent" />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch">
@@ -220,7 +238,9 @@ export function ApplyPage() {
                         </span>
                       </div>
                       <div className="mt-3.5 text-center space-y-1">
-                        <h3 className="text-sm font-semibold text-stone-900">{item.title}</h3>
+                        <h3 className="font-royal-display text-base sm:text-lg font-bold text-stone-900">
+                          {item.title}
+                        </h3>
                         <p className="text-xs text-stone-600 leading-relaxed">{item.desc}</p>
                       </div>
                     </motion.div>
@@ -232,9 +252,14 @@ export function ApplyPage() {
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
               {/* Event Type Selection */}
               <div className="rounded-2xl border border-stone-200/80 bg-white p-5 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-                <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
-                  {t.wizard.eventTypeLabel}
-                </p>
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-amber-200/80 bg-amber-50 text-amber-800">
+                    <Sparkles className="h-4 w-4" />
+                  </span>
+                  <p className="font-royal-display text-lg font-bold text-stone-900">
+                    {t.wizard.eventTypeLabel}
+                  </p>
+                </div>
                 <div className="inline-flex rounded-xl border border-stone-200 bg-stone-50 p-1">
                   <button
                     type="button"
@@ -265,9 +290,11 @@ export function ApplyPage() {
 
               {/* Essential Event Details */}
               <div className="rounded-2xl border border-stone-200/80 bg-white p-5 sm:p-6 shadow-2xs space-y-5">
-                <div className="flex items-center gap-2 border-b border-stone-100 pb-3">
-                  <Calendar className="h-4 w-4 text-amber-700" />
-                  <h2 className="text-sm font-semibold uppercase tracking-wider text-stone-700">
+                <div className="flex items-center gap-3 border-b border-amber-100 pb-3.5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-200/80 bg-amber-50 text-amber-800">
+                    <Calendar className="h-4 w-4" />
+                  </span>
+                  <h2 className="font-royal-display text-xl sm:text-2xl font-bold text-stone-900">
                     {t.apply.eventDetailsTitle}
                   </h2>
                 </div>
@@ -396,9 +423,11 @@ export function ApplyPage() {
 
               {/* Applicant Contact Details */}
               <div className="rounded-2xl border border-stone-200/80 bg-white p-5 sm:p-6 shadow-2xs space-y-5">
-                <div className="flex items-center gap-2 border-b border-stone-100 pb-3">
-                  <User className="h-4 w-4 text-amber-700" />
-                  <h2 className="text-sm font-semibold uppercase tracking-wider text-stone-700">
+                <div className="flex items-center gap-3 border-b border-amber-100 pb-3.5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-200/80 bg-amber-50 text-amber-800">
+                    <User className="h-4 w-4" />
+                  </span>
+                  <h2 className="font-royal-display text-xl sm:text-2xl font-bold text-stone-900">
                     {t.apply.contactDetailsTitle}
                   </h2>
                 </div>
