@@ -52,9 +52,19 @@ export async function submitClientApplication(
 
   // Send email notification via Supabase Edge Function (non-blocking if not yet deployed)
   try {
-    await supabase.functions.invoke('notify-application', {
-      body: payload,
-    });
+    const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+    if (supabaseUrl) {
+      const res = await fetch(`${supabaseUrl}/functions/v1/notify-application`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        console.warn('Email notification returned status:', res.status, await res.text());
+      }
+    }
   } catch (notifyErr) {
     console.warn('Email notification failed:', notifyErr);
   }
