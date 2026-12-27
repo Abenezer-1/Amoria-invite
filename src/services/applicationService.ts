@@ -8,6 +8,7 @@ import type {
 import { createWedding } from '@/services/weddingService';
 import { generateWeddingSlug } from '@/utils/slug';
 import { getDefaultTemplateForEventType, THEME_PRESETS } from '@/utils/themes';
+import { validateCountryPhone } from '@/utils/phone';
 
 export async function submitClientApplication(
   values: ClientApplicationValues
@@ -15,6 +16,13 @@ export async function submitClientApplication(
   assertSupabaseConfigured();
 
   const isBirthday = values.event_type === 'birthday';
+  const phoneCheck = validateCountryPhone(
+    values.applicant_phone_country,
+    values.applicant_phone
+  );
+  const formattedPhone = phoneCheck.valid
+    ? phoneCheck.e164
+    : `${values.applicant_phone_country}${values.applicant_phone.trim()}`;
 
   const { error } = await supabase.from('invitation_applications').insert({
     event_type: values.event_type,
@@ -27,7 +35,7 @@ export async function submitClientApplication(
     event_start_time: values.event_start_time || '10:00',
     venue_name: values.venue_name?.trim() || null,
     applicant_name: values.applicant_name.trim(),
-    applicant_phone: values.applicant_phone.trim(),
+    applicant_phone: formattedPhone,
     applicant_email: values.applicant_email?.trim() || null,
     notes: values.notes?.trim() || null,
     status: 'pending',

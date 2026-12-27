@@ -1,13 +1,17 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Calendar,
   CheckCircle2,
   Heart,
+  Maximize2,
   PartyPopper,
   Send,
+  Sparkles,
   User,
+  X,
 } from 'lucide-react';
 import {
   clientApplicationSchema,
@@ -20,6 +24,7 @@ import { useToast } from '@/context/ToastContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import { SupabaseConfigBanner } from '@/components/common/SupabaseConfigBanner';
+import { COUNTRY_PHONE_OPTIONS, getCountryPhoneOption } from '@/utils/phone';
 import type { EventType } from '@/types/wedding';
 
 const inputCls =
@@ -30,6 +35,8 @@ export function ApplyPage() {
   const { t } = useLanguage();
   const { showToast } = useToast();
   const [submitted, setSubmitted] = useState(false);
+  const [activePromo, setActivePromo] = useState<'invitation' | 'dashboard'>('invitation');
+  const [lightboxPromo, setLightboxPromo] = useState<'invitation' | 'dashboard' | null>(null);
 
   useDocumentMeta({
     title: `${t.apply.pageTitle} — ${t.common.brandName}`,
@@ -56,6 +63,7 @@ export function ApplyPage() {
       event_start_time: '10:00',
       venue_name: '',
       applicant_name: '',
+      applicant_phone_country: '+251',
       applicant_phone: '',
       applicant_email: '',
       notes: '',
@@ -64,6 +72,8 @@ export function ApplyPage() {
 
   const eventType = watch('event_type');
   const isBirthday = eventType === 'birthday';
+  const phoneCountry = watch('applicant_phone_country');
+  const selectedCountry = getCountryPhoneOption(phoneCountry);
 
   const handleEventTypeSelect = (nextType: EventType) => {
     setValue('event_type', nextType, { shouldValidate: true });
@@ -148,6 +158,76 @@ export function ApplyPage() {
                 {t.apply.pageSubtitle}
               </p>
             </div>
+
+            {/* Interactive Promotional Showcase */}
+            <section className="rounded-3xl border border-amber-200/80 bg-gradient-to-br from-white via-amber-50/40 to-stone-100/70 p-5 sm:p-7 shadow-sm space-y-5 overflow-hidden">
+              <div className="text-center space-y-1.5">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/70 bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-900">
+                  <Sparkles className="h-3 w-3" />
+                  {t.apply.promoBadge}
+                </span>
+                <h2 className="font-royal-display text-xl sm:text-2xl font-bold text-stone-900">
+                  {t.apply.promoTitle}
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch">
+                {(
+                  [
+                    {
+                      key: 'invitation' as const,
+                      src: '/images/promo-invitation.jpg',
+                      title: t.apply.promoInviteTitle,
+                      desc: t.apply.promoInviteDesc,
+                    },
+                    {
+                      key: 'dashboard' as const,
+                      src: '/images/promo-dashboard.jpg',
+                      title: t.apply.promoDashboardTitle,
+                      desc: t.apply.promoDashboardDesc,
+                    },
+                  ] as const
+                ).map((item, idx) => {
+                  const isActive = activePromo === item.key;
+                  return (
+                    <motion.div
+                      key={item.key}
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.45, delay: idx * 0.1 }}
+                      whileHover={{ y: -4 }}
+                      onMouseEnter={() => setActivePromo(item.key)}
+                      onClick={() => {
+                        setActivePromo(item.key);
+                        setLightboxPromo(item.key);
+                      }}
+                      className={`group relative flex flex-col items-center rounded-2xl border p-4 transition-all cursor-pointer ${
+                        isActive
+                          ? 'border-amber-500/80 bg-white shadow-md ring-2 ring-amber-500/15'
+                          : 'border-stone-200/80 bg-white/85 hover:bg-white shadow-2xs'
+                      }`}
+                    >
+                      <div className="relative w-44 sm:w-48 overflow-hidden rounded-[1.5rem] border-[5px] border-stone-900 bg-stone-900 shadow-lg">
+                        <img
+                          src={item.src}
+                          alt={item.title}
+                          className="w-full h-auto block object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          loading="lazy"
+                        />
+                        <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-stone-900/75 px-2.5 py-1 text-[10px] font-medium text-white backdrop-blur-xs opacity-90 group-hover:opacity-100">
+                          <Maximize2 className="h-2.5 w-2.5" />
+                          {t.apply.promoTapToZoom}
+                        </span>
+                      </div>
+                      <div className="mt-3.5 text-center space-y-1">
+                        <h3 className="text-sm font-semibold text-stone-900">{item.title}</h3>
+                        <p className="text-xs text-stone-600 leading-relaxed">{item.desc}</p>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </section>
 
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
               {/* Event Type Selection */}
@@ -341,12 +421,26 @@ export function ApplyPage() {
 
                   <div>
                     <label className={labelCls}>{t.apply.applicantPhoneLabel} *</label>
-                    <input
-                      type="tel"
-                      placeholder={t.apply.applicantPhonePlaceholder}
-                      {...register('applicant_phone')}
-                      className={inputCls}
-                    />
+                    <div className="flex rounded-xl border border-stone-200 bg-white overflow-hidden focus-within:border-amber-600 focus-within:ring-2 focus-within:ring-amber-500/15 transition-all">
+                      <select
+                        aria-label="Country dial code"
+                        {...register('applicant_phone_country')}
+                        className="bg-stone-50 border-r border-stone-200 px-2.5 py-2.5 text-sm text-stone-900 outline-none cursor-pointer shrink-0"
+                      >
+                        {COUNTRY_PHONE_OPTIONS.map((country) => (
+                          <option key={country.code} value={country.dialCode}>
+                            {country.flag} {country.dialCode}
+                          </option>
+                        ))}
+                      </select>
+                      <input
+                        type="tel"
+                        inputMode="tel"
+                        placeholder={selectedCountry.placeholder}
+                        {...register('applicant_phone')}
+                        className="w-full bg-white px-3.5 py-2.5 text-sm text-stone-900 outline-none"
+                      />
+                    </div>
                     {errors.applicant_phone && (
                       <p className="mt-1 text-xs text-rose-600">
                         {errors.applicant_phone.message}
@@ -397,6 +491,76 @@ export function ApplyPage() {
           </div>
         )}
       </main>
+
+      <AnimatePresence>
+        {lightboxPromo && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setLightboxPromo(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+          >
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.94, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-sm w-full rounded-3xl bg-white p-4 shadow-2xl space-y-3"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setLightboxPromo('invitation')}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold cursor-pointer ${
+                      lightboxPromo === 'invitation'
+                        ? 'bg-amber-700 text-white'
+                        : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                    }`}
+                  >
+                    {t.apply.promoInviteTitle}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxPromo('dashboard')}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold cursor-pointer ${
+                      lightboxPromo === 'dashboard'
+                        ? 'bg-amber-700 text-white'
+                        : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                    }`}
+                  >
+                    {t.apply.promoDashboardTitle}
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setLightboxPromo(null)}
+                  className="rounded-lg p-1.5 text-stone-500 hover:bg-stone-100 cursor-pointer"
+                  aria-label={t.common.close}
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="overflow-hidden rounded-2xl border border-stone-200 bg-stone-900">
+                <img
+                  src={
+                    lightboxPromo === 'invitation'
+                      ? '/images/promo-invitation.jpg'
+                      : '/images/promo-dashboard.jpg'
+                  }
+                  alt={
+                    lightboxPromo === 'invitation'
+                      ? t.apply.promoInviteTitle
+                      : t.apply.promoDashboardTitle
+                  }
+                  className="w-full max-h-[72vh] object-contain mx-auto"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

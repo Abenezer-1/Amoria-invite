@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { validateCountryPhone } from '@/utils/phone';
 
 export const loginSchema = z.object({
   email: z.string().trim().email('Please enter a valid administrator email address.'),
@@ -236,7 +237,8 @@ export const clientApplicationSchema = z
     event_start_time: z.string().min(1, 'Start time is required').default('10:00'),
     venue_name: z.string().trim().max(180).optional().or(z.literal('')),
     applicant_name: z.string().trim().min(2, 'Your name is required').max(120),
-    applicant_phone: z.string().trim().min(6, 'Phone number is required').max(40),
+    applicant_phone_country: z.string().trim().min(1).default('+251'),
+    applicant_phone: z.string().trim().min(1, 'Phone number is required').max(40),
     applicant_email: z
       .string()
       .trim()
@@ -261,6 +263,18 @@ export const clientApplicationSchema = z
           message: "Bride's Amharic name is required",
         });
       }
+    }
+
+    const phoneResult = validateCountryPhone(
+      val.applicant_phone_country,
+      val.applicant_phone
+    );
+    if (!phoneResult.valid) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['applicant_phone'],
+        message: phoneResult.error || 'Please enter a valid phone number',
+      });
     }
   });
 
