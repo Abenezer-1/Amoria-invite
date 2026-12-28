@@ -1,4 +1,4 @@
-import type { BackgroundEffect, TemplateKey } from '@/types/wedding';
+import type { BackgroundEffect, OpeningEffect, TemplateKey } from '@/types/wedding';
 
 export type Locale = 'am' | 'en';
 
@@ -476,6 +476,9 @@ export interface TranslationDictionary {
     backgroundEffectTitle: string;
     backgroundEffectDesc: string;
     backgroundEffects: Record<BackgroundEffect, { name: string; desc: string }>;
+    openingEffectTitle: string;
+    openingEffectDesc: string;
+    openingEffects: Record<OpeningEffect, { name: string; desc: string }>;
     settingsSectionTitle: string;
     settingsSectionDesc: string;
     slugLabel: string;
@@ -1138,6 +1141,26 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         none: {
           name: 'ምንም (የተረጋጋ መደብ)',
           desc: 'ያለ ምንም ተንቀሳቃሽ ውበት ቀጥተኛ መደብ',
+        },
+      },
+      openingEffectTitle: 'የጥሪ መክፈቻ አኒሜሽን (Opening Animation)',
+      openingEffectDesc: 'እንግዶች «ጥሪውን ይክፈቱ» ሲጫኑ ወደ ዋናው ገጽ የሚገባበትን ውብ እንቅስቃሴ ይምረጡ።',
+      openingEffects: {
+        'curtain-reveal': {
+          name: 'የሐር መጋረጃ መክፈቻ',
+          desc: 'ግራና ቀኝ የሚከፈቱ ውብ የሐር መጋረጃዎች',
+        },
+        'wedding-car': {
+          name: 'የተዋበ የመኪና ጉዞ',
+          desc: 'በአበባና በልቦች የተዋበ መኪና እያለፈ ጥሪውን ይከፍታል',
+        },
+        'card-burst': {
+          name: 'የወርቅ ብልጭታ ፍንዳታ',
+          desc: 'ካርዱ በሚያብረቀርቁ ወርቃማ ፍንጣቂዎች ተከፍቶ ወደ ገጹ ይገባል',
+        },
+        'envelope-fold': {
+          name: 'የክብር ማኅተም መክፈቻ',
+          desc: 'የሰም ማኅተሙ አብርቶ ካርዱ በለስላሳ ሁኔታ ይዘረጋል',
         },
       },
       settingsSectionTitle: 'URL Slug፣ አገልግሎቶች እና SEO',
@@ -1835,6 +1858,27 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         none: {
           name: 'None (Static Background)',
           desc: 'Clean, motionless invitation backdrop',
+        },
+      },
+      openingEffectTitle: 'Opening Reveal Animation',
+      openingEffectDesc:
+        'Choose the animated transition when guests click "Open Invitation" to reveal the full page.',
+      openingEffects: {
+        'curtain-reveal': {
+          name: 'Velvet Curtain Reveal',
+          desc: 'Luxurious left and right curtains sweeping open',
+        },
+        'wedding-car': {
+          name: 'Celebration Car Drive-By',
+          desc: 'A decorated wedding/party car glides across to unveil the invite',
+        },
+        'card-burst': {
+          name: 'Golden Sparkle Burst',
+          desc: 'Radiant golden ring & confetti burst expanding into the page',
+        },
+        'envelope-fold': {
+          name: 'Royal Seal Unfold',
+          desc: 'Smooth 3D perspective lift as the invitation unfolds',
         },
       },
       settingsSectionTitle: 'URL Slug, Features & SEO Settings',

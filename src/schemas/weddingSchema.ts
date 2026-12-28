@@ -83,6 +83,9 @@ export const themeSettingsSchema = z.object({
       'aurora-glow',
     ])
     .default('champagne-shimmer'),
+  openingEffect: z
+    .enum(['curtain-reveal', 'wedding-car', 'card-burst', 'envelope-fold'])
+    .optional(),
 });
 
 export const weddingFormSchema = z

@@ -55,6 +55,12 @@ export type BackgroundEffect =
   | 'firework-sparks'
   | 'aurora-glow';
 
+export type OpeningEffect =
+  | 'curtain-reveal'
+  | 'wedding-car'
+  | 'card-burst'
+  | 'envelope-fold';
+
 export type PhotoCategory = 'cover' | 'groom' | 'bride' | 'couple' | 'gallery';
 
 export type AttendanceStatus = 'attending' | 'not_attending';
@@ -69,6 +75,7 @@ export interface ThemeSettings {
   buttonStyle: ButtonStyle;
   decorativeElements: DecorativeElement;
   backgroundEffect: BackgroundEffect;
+  openingEffect?: OpeningEffect;
 }
 
 export interface InvitationTemplate {

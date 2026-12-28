@@ -4,6 +4,7 @@ import type {
   DecorativeElement,
   EventType,
   FontCombination,
+  OpeningEffect,
   TemplateKey,
   ThemeSettings,
 } from '@/types/wedding';
@@ -439,12 +440,23 @@ export const BACKGROUND_EFFECT_OPTIONS: {
   { value: 'none', label: 'None (Static)' },
 ];
 
+export const OPENING_EFFECT_OPTIONS: {
+  value: OpeningEffect;
+  label: string;
+}[] = [
+  { value: 'curtain-reveal', label: 'Velvet Curtain Reveal' },
+  { value: 'wedding-car', label: 'Celebration Car Drive-By' },
+  { value: 'card-burst', label: 'Golden Sparkle Burst' },
+  { value: 'envelope-fold', label: 'Royal Seal Unfold' },
+];
+
 export function resolveThemeSettings(
   templateKey: TemplateKey,
   overrides?: Partial<ThemeSettings> | null
 ): ThemeSettings {
   const preset = THEME_PRESETS[templateKey] ?? THEME_PRESETS['classic-royal'];
   return {
+    openingEffect: 'curtain-reveal',
     ...preset.defaults,
     ...(overrides ?? {}),
   };

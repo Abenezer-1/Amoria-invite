@@ -1,7 +1,7 @@
 import type { UseFormReturn } from 'react-hook-form';
 import { Check, Palette, Sparkles } from 'lucide-react';
 import type { WeddingFormValues } from '@/schemas/weddingSchema';
-import type { BackgroundEffect, TemplateKey } from '@/types/wedding';
+import type { BackgroundEffect, OpeningEffect, TemplateKey } from '@/types/wedding';
 import {
   BACKGROUND_EFFECT_OPTIONS,
   BUTTON_STYLE_OPTIONS,
@@ -9,6 +9,7 @@ import {
   FONT_COMBINATIONS,
   getTemplatesForEventType,
   isDarkTheme,
+  OPENING_EFFECT_OPTIONS,
   THEME_PRESETS,
 } from '@/utils/themes';
 import { useLanguage } from '@/context/LanguageContext';
@@ -32,6 +33,10 @@ export function ThemeDesignSection({ form }: Props) {
     themeSettings?.backgroundEffect ??
     THEME_PRESETS[selectedTemplate]?.defaults.backgroundEffect ??
     'champagne-shimmer';
+  const selectedOpeningEffect: OpeningEffect =
+    themeSettings?.openingEffect ??
+    THEME_PRESETS[selectedTemplate]?.defaults.openingEffect ??
+    'curtain-reveal';
   const activeColors = {
     primaryColor: themeSettings?.primaryColor ?? '#b8893a',
     secondaryColor: themeSettings?.secondaryColor ?? '#7c5a27',
@@ -285,6 +290,52 @@ export function ThemeDesignSection({ form }: Props) {
                 </p>
                 <p className="mt-0.5 text-[11px] text-stone-500 leading-snug">
                   {localizedEffect.desc}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Opening Transition Animation Selector */}
+      <div className="rounded-2xl border border-stone-200 bg-white p-5 space-y-4">
+        <div>
+          <span className="inline-flex items-center gap-2 text-sm font-semibold text-stone-900">
+            <Sparkles className="h-4 w-4 text-amber-700" />
+            {t.wizard.openingEffectTitle}
+          </span>
+          <p className="mt-1 text-xs text-stone-500">{t.wizard.openingEffectDesc}</p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {OPENING_EFFECT_OPTIONS.map((opt) => {
+            const active = selectedOpeningEffect === opt.value;
+            const localized = t.wizard.openingEffects[opt.value];
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() =>
+                  setValue('theme_settings.openingEffect', opt.value, {
+                    shouldDirty: true,
+                  })
+                }
+                className={`rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
+                  active
+                    ? 'border-amber-600 ring-2 ring-amber-500/20 bg-amber-50/50'
+                    : 'border-stone-200 bg-white hover:border-stone-300'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-semibold text-stone-900">{localized.name}</p>
+                  {active && (
+                    <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-700 text-white">
+                      <Check className="h-2.5 w-2.5" />
+                    </span>
+                  )}
+                </div>
+                <p className="mt-1 text-[11px] text-stone-500 leading-snug">
+                  {localized.desc}
                 </p>
               </button>
             );
