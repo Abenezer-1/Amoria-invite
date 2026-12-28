@@ -179,6 +179,46 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
       backgroundEffect: 'falling-gold-flakes',
     },
   },
+  'pearl-couture': {
+    key: 'pearl-couture',
+    category: 'wedding',
+    name: 'Pearl Silk Couture',
+    tagline: 'Champagne pearl, rose-gold & atelier script',
+    description:
+      'Haute-couture silk pearl backdrop with warm rose-gold flourishes, Bodoni display typography, and drifting golden butterflies.',
+    previewGradient: 'linear-gradient(135deg, #fffdf9 0%, #f8eae2 55%, #f1d9ce 100%)',
+    defaults: {
+      primaryColor: '#b67b67',
+      secondaryColor: '#cfa568',
+      backgroundColor: '#fffcf9',
+      surfaceColor: '#ffffff',
+      textColor: '#2d201c',
+      fontCombination: 'atelier-script',
+      buttonStyle: 'pill-gold',
+      decorativeElements: 'rose-botanical',
+      backgroundEffect: 'golden-butterflies',
+    },
+  },
+  'imperial-velvet': {
+    key: 'imperial-velvet',
+    category: 'wedding',
+    name: 'Imperial Plum Velvet',
+    tagline: 'Royal plum, antique champagne & aurora glow',
+    description:
+      'Opulent evening velvet palette illuminated by burnished champagne gold and dreamy aurora light.',
+    previewGradient: 'linear-gradient(135deg, #1b0f1b 0%, #3a1936 60%, #52244a 100%)',
+    defaults: {
+      primaryColor: '#e4be73',
+      secondaryColor: '#b9699a',
+      backgroundColor: '#170d17',
+      surfaceColor: '#241424',
+      textColor: '#fbf5ee',
+      fontCombination: 'ethiopian-royal',
+      buttonStyle: 'outlined-gold',
+      decorativeElements: 'celestial-gold',
+      backgroundEffect: 'aurora-glow',
+    },
+  },
   'birthday-confetti': {
     key: 'birthday-confetti',
     category: 'birthday',
@@ -259,6 +299,46 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
       backgroundEffect: 'celestial-twinkle',
     },
   },
+  'birthday-gatsby': {
+    key: 'birthday-gatsby',
+    category: 'birthday',
+    name: 'Gatsby Gold Soirée',
+    tagline: 'Art-deco obsidian, champagne gold & firework sparks',
+    description:
+      'Glamorous black-and-gold soirée aesthetic with high-fashion typography and sparkling celebratory bursts.',
+    previewGradient: 'linear-gradient(135deg, #0d0d12 0%, #2b2312 65%, #4a3a18 100%)',
+    defaults: {
+      primaryColor: '#eab308',
+      secondaryColor: '#fde68a',
+      backgroundColor: '#0d0d12',
+      surfaceColor: '#171720',
+      textColor: '#faf7ef',
+      fontCombination: 'atelier-script',
+      buttonStyle: 'outlined-gold',
+      decorativeElements: 'celestial-gold',
+      backgroundEffect: 'firework-sparks',
+    },
+  },
+  'birthday-royal-rose': {
+    key: 'birthday-royal-rose',
+    category: 'birthday',
+    name: 'Royal Rose Celebration',
+    tagline: 'Velvet rose, warm gold & fluttering butterflies',
+    description:
+      'Radiant rose-petal pink and warm champagne gold designed for elegant, joyful birthday celebrations.',
+    previewGradient: 'linear-gradient(135deg, #fff5f8 0%, #fbd6e3 60%, #fde6c8 100%)',
+    defaults: {
+      primaryColor: '#be185d',
+      secondaryColor: '#d97706',
+      backgroundColor: '#fff6f9',
+      surfaceColor: '#ffffff',
+      textColor: '#331523',
+      fontCombination: 'romantic-script',
+      buttonStyle: 'pill-gold',
+      decorativeElements: 'birthday-festive',
+      backgroundEffect: 'golden-butterflies',
+    },
+  },
 };
 
 export function getTemplatesForEventType(eventType: EventType): ThemePresetDefinition[] {
@@ -307,6 +387,20 @@ export const FONT_COMBINATIONS: Record<
     scriptClass: 'font-script',
     bodyClass: 'font-modern-sans',
   },
+  'atelier-script': {
+    label: 'Atelier Couture',
+    description: 'Bodoni Moda + Alex Brush + Lora',
+    displayClass: 'font-bodoni',
+    scriptClass: 'font-alex-brush',
+    bodyClass: 'font-editorial-body',
+  },
+  'ethiopian-royal': {
+    label: 'Royal Heritage',
+    description: 'Italiana + Abyssinica SIL + Great Vibes',
+    displayClass: 'font-italiana',
+    scriptClass: 'font-script',
+    bodyClass: 'font-editorial-body',
+  },
 };
 
 export const BUTTON_STYLE_OPTIONS: { value: ButtonStyle; label: string }[] = [
@@ -339,6 +433,9 @@ export const BACKGROUND_EFFECT_OPTIONS: {
   { value: 'floating-petals', label: 'Floating Petals' },
   { value: 'celestial-twinkle', label: 'Celestial Starlight' },
   { value: 'royal-ribbons', label: 'Golden Hearts & Dust' },
+  { value: 'golden-butterflies', label: 'Golden Butterflies' },
+  { value: 'firework-sparks', label: 'Celebration Fireworks' },
+  { value: 'aurora-glow', label: 'Aurora Silk Glow' },
   { value: 'none', label: 'None (Static)' },
 ];
 
@@ -357,7 +454,9 @@ export function isDarkTheme(theme: ThemeSettings, templateKey: TemplateKey): boo
   if (
     templateKey === 'luxury-dark' ||
     templateKey === 'midnight-sapphire' ||
-    templateKey === 'birthday-midnight'
+    templateKey === 'imperial-velvet' ||
+    templateKey === 'birthday-midnight' ||
+    templateKey === 'birthday-gatsby'
   ) {
     return true;
   }

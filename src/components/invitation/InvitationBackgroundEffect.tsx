@@ -88,6 +88,40 @@ function HeartSvg({ size, color }: { size: number; color: string }) {
   );
 }
 
+function ButterflySvg({ size, color }: { size: number; color: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      className="amoria-butterfly-wing"
+      aria-hidden="true"
+    >
+      <path
+        d="M12 11C10.4 6.5 5.8 4 3.5 6.2C1.7 8 3 12 6.5 13C4 14.2 3.2 17.5 5.2 19C7.3 20.5 10.5 17.8 12 14.5C13.5 17.8 16.7 20.5 18.8 19C20.8 17.5 20 14.2 17.5 13C21 12 22.3 8 20.5 6.2C18.2 4 13.6 6.5 12 11Z"
+        fill={color}
+        fillOpacity="0.88"
+      />
+      <path d="M12 7V17" stroke="#ffffff" strokeOpacity="0.5" strokeWidth="1" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function FireworkBurstSvg({ size, color }: { size: number; color: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M12 2V6M12 18V22M2 12H6M18 12H22M4.93 4.93L7.76 7.76M16.24 16.24L19.07 19.07M19.07 4.93L16.24 7.76M7.76 16.24L4.93 19.07"
+        stroke={color}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <circle cx="12" cy="12" r="2.2" fill={color} />
+    </svg>
+  );
+}
+
 export function InvitationBackgroundEffect({
   effect,
   primaryColor,
@@ -277,6 +311,83 @@ export function InvitationBackgroundEffect({
               />
             </span>
           );
+        })}
+      </div>
+    );
+  }
+
+  if (effect === 'golden-butterflies') {
+    return (
+      <div className={containerCls} aria-hidden="true">
+        {particles.map((p) => {
+          const size = contained ? Math.max(11, Math.round(p.size * 0.72)) : p.size + 6;
+          const color = p.variant === 0 ? goldBright : p.variant === 1 ? primaryColor : secondaryColor;
+          const style = {
+            left: `${p.left}%`,
+            bottom: contained ? '-18px' : '-6vh',
+            '--sway': `${contained ? p.sway * 0.45 : p.sway * 1.2}px`,
+            '--travel': travelDistance,
+            '--p-opacity': String(Math.min(0.88, p.opacity)),
+            animationDuration: `${contained ? p.duration * 0.5 : p.duration + 2}s`,
+            animationDelay: `${contained ? p.delay * 0.45 : p.delay}s`,
+          } as CSSProperties;
+
+          return (
+            <span key={p.id} className="absolute amoria-effect-rise" style={style}>
+              <ButterflySvg size={size} color={color} />
+            </span>
+          );
+        })}
+      </div>
+    );
+  }
+
+  if (effect === 'firework-sparks') {
+    return (
+      <div className={containerCls} aria-hidden="true">
+        {particles.map((p) => {
+          const size = contained ? Math.max(10, Math.round(p.size * 0.65)) : p.size + 6;
+          const color = p.variant === 0 ? goldBright : p.variant === 1 ? primaryColor : goldSoft;
+          return (
+            <span
+              key={p.id}
+              className="absolute amoria-effect-firework"
+              style={{
+                left: `${p.left}%`,
+                top: `${p.top}%`,
+                animationDuration: `${2.8 + (p.id % 4) * 0.8}s`,
+                animationDelay: `${p.delay}s`,
+              }}
+            >
+              <FireworkBurstSvg size={size} color={color} />
+            </span>
+          );
+        })}
+      </div>
+    );
+  }
+
+  if (effect === 'aurora-glow') {
+    const orbs = particles.slice(0, contained ? 6 : 12);
+    return (
+      <div className={containerCls} aria-hidden="true">
+        {orbs.map((p) => {
+          const diameter = contained ? 34 + (p.id % 3) * 16 : 140 + (p.id % 4) * 65;
+          const color = p.variant === 0 ? primaryColor : p.variant === 1 ? secondaryColor : goldBright;
+          const style = {
+            left: `${p.left}%`,
+            top: `${p.top}%`,
+            width: `${diameter}px`,
+            height: `${diameter}px`,
+            background: `radial-gradient(circle, ${color}45 0%, ${color}12 50%, transparent 75%)`,
+            filter: contained ? 'blur(8px)' : 'blur(26px)',
+            '--sway': `${contained ? 12 : 34}px`,
+            '--p-opacity': String(isDark ? 0.52 : 0.42),
+            animationDuration: `${10 + (p.id % 5) * 2}s`,
+            animationDelay: `${p.delay}s`,
+          } as CSSProperties;
+
+          return <span key={p.id} className="absolute rounded-full amoria-effect-bokeh" style={style} />;
         })}
       </div>
     );

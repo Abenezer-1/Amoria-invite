@@ -110,6 +110,11 @@ export function OpeningEnvelopeScreen({
             : `0 25px 70px ${theme.primaryColor}1f`,
         }}
       >
+        {/* Inner luxury double-hairline frame */}
+        <div
+          className="pointer-events-none absolute inset-3 rounded-[1.5rem] border"
+          style={{ borderColor: `${theme.primaryColor}22` }}
+        />
         <CornerFloral
           variant={theme.decorativeElements}
           primaryColor={theme.primaryColor}
@@ -154,6 +159,7 @@ export function OpeningEnvelopeScreen({
             style={{
               backgroundColor: theme.primaryColor,
               color: dark ? '#120d10' : '#ffffff',
+              boxShadow: `0 8px 28px ${theme.primaryColor}55, inset 0 1px 2px rgba(255,255,255,0.4)`,
             }}
           >
             <span className={`${fonts.displayClass} text-lg font-semibold tracking-wider`}>
