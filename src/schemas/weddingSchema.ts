@@ -84,7 +84,14 @@ export const themeSettingsSchema = z.object({
     ])
     .default('champagne-shimmer'),
   openingEffect: z
-    .enum(['curtain-reveal', 'wedding-car', 'card-burst', 'envelope-fold'])
+    .enum([
+      'curtain-reveal',
+      'wedding-car',
+      'card-burst',
+      'envelope-fold',
+      'floral-gate',
+      'butterfly-swarm',
+    ])
     .optional(),
 });
 

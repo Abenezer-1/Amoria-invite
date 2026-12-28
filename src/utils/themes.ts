@@ -448,6 +448,8 @@ export const OPENING_EFFECT_OPTIONS: {
   { value: 'wedding-car', label: 'Celebration Car Drive-By' },
   { value: 'card-burst', label: 'Golden Sparkle Burst' },
   { value: 'envelope-fold', label: 'Royal Seal Unfold' },
+  { value: 'floral-gate', label: 'Royal Garden Gates' },
+  { value: 'butterfly-swarm', label: 'Butterfly Cascade' },
 ];
 
 export function resolveThemeSettings(

@@ -59,7 +59,9 @@ export type OpeningEffect =
   | 'curtain-reveal'
   | 'wedding-car'
   | 'card-burst'
-  | 'envelope-fold';
+  | 'envelope-fold'
+  | 'floral-gate'
+  | 'butterfly-swarm';
 
 export type PhotoCategory = 'cover' | 'groom' | 'bride' | 'couple' | 'gallery';
 
