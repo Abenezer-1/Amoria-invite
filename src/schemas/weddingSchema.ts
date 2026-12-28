@@ -56,6 +56,8 @@ export const themeSettingsSchema = z.object({
     'editorial-sans',
     'romantic-script',
     'cinematic-serif',
+    'atelier-script',
+    'ethiopian-royal',
   ]),
   buttonStyle: z.enum(['pill-gold', 'sharp-minimal', 'soft-rounded', 'outlined-gold']),
   decorativeElements: z.enum([
@@ -76,6 +78,9 @@ export const themeSettingsSchema = z.object({
       'floating-petals',
       'celestial-twinkle',
       'royal-ribbons',
+      'golden-butterflies',
+      'firework-sparks',
+      'aurora-glow',
     ])
     .default('champagne-shimmer'),
 });
@@ -151,10 +156,14 @@ export const weddingFormSchema = z
       'emerald-garden',
       'midnight-sapphire',
       'terracotta-sunset',
+      'pearl-couture',
+      'imperial-velvet',
       'birthday-confetti',
       'birthday-pastel',
       'birthday-midnight',
       'birthday-garden',
+      'birthday-gatsby',
+      'birthday-royal-rose',
     ])
     .default('classic-royal'),
   theme_settings: themeSettingsSchema,

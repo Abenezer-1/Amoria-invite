@@ -11,16 +11,22 @@ export type TemplateKey =
   | 'emerald-garden'
   | 'midnight-sapphire'
   | 'terracotta-sunset'
+  | 'pearl-couture'
+  | 'imperial-velvet'
   | 'birthday-confetti'
   | 'birthday-pastel'
   | 'birthday-midnight'
-  | 'birthday-garden';
+  | 'birthday-garden'
+  | 'birthday-gatsby'
+  | 'birthday-royal-rose';
 
 export type FontCombination =
   | 'royal-serif'
   | 'editorial-sans'
   | 'romantic-script'
-  | 'cinematic-serif';
+  | 'cinematic-serif'
+  | 'atelier-script'
+  | 'ethiopian-royal';
 
 export type ButtonStyle =
   | 'pill-gold'
@@ -44,7 +50,10 @@ export type BackgroundEffect =
   | 'falling-gold-flakes'
   | 'floating-petals'
   | 'celestial-twinkle'
-  | 'royal-ribbons';
+  | 'royal-ribbons'
+  | 'golden-butterflies'
+  | 'firework-sparks'
+  | 'aurora-glow';
 
 export type PhotoCategory = 'cover' | 'groom' | 'bride' | 'couple' | 'gallery';
 

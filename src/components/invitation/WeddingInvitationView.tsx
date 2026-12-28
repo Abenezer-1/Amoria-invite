@@ -234,6 +234,14 @@ export function WeddingInvitationView({
               />
             )}
 
+            {/* Ornate subtle hero frame */}
+            <div
+              className="pointer-events-none absolute inset-4 sm:inset-8 rounded-3xl border"
+              style={{
+                borderColor: heroImage ? 'rgba(255,255,255,0.16)' : `${theme.primaryColor}24`,
+              }}
+            />
+
             <motion.div
               initial={{ opacity: 0, y: 26 }}
               animate={{ opacity: 1, y: 0 }}
@@ -249,7 +257,7 @@ export function WeddingInvitationView({
               )}
 
               <p
-                className="text-xs sm:text-sm uppercase tracking-[0.24em] font-medium"
+                className="text-xs sm:text-sm uppercase tracking-[0.28em] font-semibold"
                 style={{
                   color: heroImage ? '#f5e4bc' : theme.primaryColor,
                 }}
@@ -258,7 +266,7 @@ export function WeddingInvitationView({
               </p>
 
               <h1
-                className={`${fonts.displayClass} mt-5 text-4xl sm:text-6xl md:text-7xl font-semibold leading-[1.08] tracking-tight drop-shadow-sm`}
+                className={`${fonts.displayClass} mt-5 text-4xl sm:text-6xl md:text-7xl font-semibold leading-[1.1] tracking-tight drop-shadow-sm`}
               >
                 {isBirthday ? (
                   <span className="block">{groomName}</span>

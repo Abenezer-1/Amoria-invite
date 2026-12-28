@@ -15,19 +15,31 @@
 }
 
 .font-royal-display {
-  font-family: 'Cormorant Garamond', 'Noto Serif Ethiopic', Georgia, serif;
+  font-family: 'Cormorant Garamond', 'Abyssinica SIL', 'Noto Serif Ethiopic', Georgia, serif;
 }
 
 .font-playfair {
-  font-family: 'Playfair Display', 'Noto Serif Ethiopic', Georgia, serif;
+  font-family: 'Playfair Display', 'Abyssinica SIL', 'Noto Serif Ethiopic', Georgia, serif;
 }
 
 .font-script {
-  font-family: 'Great Vibes', 'Noto Serif Ethiopic', cursive;
+  font-family: 'Great Vibes', 'Abyssinica SIL', 'Noto Serif Ethiopic', cursive;
 }
 
 .font-cinzel {
-  font-family: 'Cinzel', 'Noto Serif Ethiopic', Georgia, serif;
+  font-family: 'Cinzel', 'Abyssinica SIL', 'Noto Serif Ethiopic', Georgia, serif;
+}
+
+.font-bodoni {
+  font-family: 'Bodoni Moda', 'Abyssinica SIL', 'Noto Serif Ethiopic', Georgia, serif;
+}
+
+.font-alex-brush {
+  font-family: 'Alex Brush', 'Abyssinica SIL', 'Noto Serif Ethiopic', cursive;
+}
+
+.font-italiana {
+  font-family: 'Italiana', 'Abyssinica SIL', 'Noto Serif Ethiopic', Georgia, serif;
 }
 
 .font-editorial-body {
@@ -158,11 +170,51 @@
   will-change: transform, opacity;
 }
 
+@keyframes amoria-butterfly-flutter {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1);
+  }
+  50% {
+    transform: scaleX(0.45) scaleY(1.06);
+  }
+}
+
+.amoria-butterfly-wing {
+  transform-origin: center;
+  animation: amoria-butterfly-flutter 0.55s ease-in-out infinite;
+}
+
+@keyframes amoria-firework-burst {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: scale(0.45) rotate(0deg);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scale(1.25) rotate(25deg);
+  }
+  70% {
+    opacity: 0.55;
+    transform: scale(1.4) rotate(45deg);
+  }
+}
+
+.amoria-effect-firework {
+  animation-name: amoria-firework-burst;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .amoria-effect-fall,
   .amoria-effect-rise,
   .amoria-effect-twinkle,
-  .amoria-effect-bokeh {
+  .amoria-effect-bokeh,
+  .amoria-effect-firework,
+  .amoria-butterfly-wing {
     animation: none !important;
     opacity: 0.25 !important;
   }

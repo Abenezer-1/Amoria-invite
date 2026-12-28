@@ -586,6 +586,16 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           tagline: 'ሞቅ ያለ የሸክላ ቀለም፣ ክሬም እና የፀሐይ ግብአት',
           description: 'ሞቅ ያለ የሸክላ እና የአሸዋ ቀለሞች ለቤት ውጭ እና የጸሐይ መውጫ/መግቢያ ሰርጎች።',
         },
+        'pearl-couture': {
+          name: 'ፐርል ሲልክ ኩቱር',
+          tagline: 'የዕንቁ ነጭ፣ ሮዝ-ወርቅ እና የሚያምር ካሊግራፊ',
+          description: 'በዕንቁ ሐር ቀለም፣ በሮዝ-ወርቅ ማስጌጫዎች እና በሚበሩ ወርቃማ ቢራቢሮዎች የተዋበ ቅንጡ ንድፍ።',
+        },
+        'imperial-velvet': {
+          name: 'ኢምፔሪያል ቬልቬት',
+          tagline: 'ጥልቅ የወይን ጠጅ ቬልቬት፣ ወርቅ እና የኦሮራ ብርሃን',
+          description: 'ለምሽት ክብረ በዓላት በወርቃማ ቀለምና በሚያበራ የኦሮራ ብርሃን የተዘጋጀ ግርማ ሞገስ ያለው ንድፍ።',
+        },
         'birthday-confetti': {
           name: 'የወርቅ ኮንፌቲ ልደት',
           tagline: 'ወርቃማ ብልጭታ፣ ቀይ ኮራል እና የደስታ በዓል',
@@ -605,6 +615,16 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           name: 'የአትክልት ስፍራ ልደት',
           tagline: 'አረንጓዴ ሳጅ፣ ወርቃማ ሎሚ እና የቀን ብርሃን',
           description: 'ለቀን እና ለአትክልት ስፍራ የልደት ግብዣዎች የተዘጋጀ ተፈጥሯዊ ንድፍ።',
+        },
+        'birthday-gatsby': {
+          name: 'ጋትስቢ የወርቅ ምሽት',
+          tagline: 'አርት-ዴኮ ጥቁር፣ ሻምፓኝ ወርቅ እና የበዓል ርችት',
+          description: 'በወርቃማ አርት-ዴኮ ቅርጾችና በሚፈነዱ የብርሃን ርችቶች የተዋበ የልደት ግብዣ።',
+        },
+        'birthday-royal-rose': {
+          name: 'ሮያል ሮዝ ልደት',
+          tagline: 'ደማቅ ሮዝ፣ ወርቃማ ቀለም እና የሚበሩ ቢራቢሮዎች',
+          description: 'በደማቅ ሮዝ እና በወርቃማ ብልጭታ የተሞላ ውብ የልደት በዓል ጥሪ።',
         },
       },
       features: [
@@ -1103,6 +1123,18 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           name: 'ወርቃማ ብልጭታ እና ልቦች',
           desc: 'የወርቅ ብናኞች ከለስላሳ ተንሳፋፊ ልቦች ጋር',
         },
+        'golden-butterflies': {
+          name: 'ወርቃማ ቢራቢሮዎች',
+          desc: 'ክንፋቸውን እያርገበገቡ ወደ ላይ የሚበሩ ውብ ወርቃማ ቢራቢሮዎች',
+        },
+        'firework-sparks': {
+          name: 'የበዓል ርችት ብልጭታ',
+          desc: 'በደስታ የሚያበሩ የወርቅ ርችቶች እና የብርሃን ፍንጣቂዎች',
+        },
+        'aurora-glow': {
+          name: 'የኦሮራ ሐር ብርሃን',
+          desc: 'ከጀርባ በቀስታ የሚንቀሳቀሱ ለስላሳና የሚያበሩ የብርሃን ሞገዶች',
+        },
         none: {
           name: 'ምንም (የተረጋጋ መደብ)',
           desc: 'ያለ ምንም ተንቀሳቃሽ ውበት ቀጥተኛ መደብ',
@@ -1224,6 +1256,18 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           description:
             'Earthy terracotta and warm apricot-linen tones crafted for outdoor ceremonies and golden-hour celebrations.',
         },
+        'pearl-couture': {
+          name: 'Pearl Silk Couture',
+          tagline: 'Champagne pearl, rose-gold & atelier script',
+          description:
+            'Haute-couture silk pearl backdrop with warm rose-gold flourishes, Bodoni display typography, and drifting golden butterflies.',
+        },
+        'imperial-velvet': {
+          name: 'Imperial Plum Velvet',
+          tagline: 'Royal plum, antique champagne & aurora glow',
+          description:
+            'Opulent evening velvet palette illuminated by burnished champagne gold and dreamy aurora light.',
+        },
         'birthday-confetti': {
           name: 'Golden Confetti Bash',
           tagline: 'Festive gold, warm coral & sparkling joy',
@@ -1247,6 +1291,18 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           tagline: 'Fresh emerald teal, citrus gold & sunlit linen',
           description:
             'Fresh botanical sage, warm citrus amber, and natural linen crafted for daytime birthday gatherings.',
+        },
+        'birthday-gatsby': {
+          name: 'Gatsby Gold Soirée',
+          tagline: 'Art-deco obsidian, champagne gold & firework sparks',
+          description:
+            'Glamorous black-and-gold soirée aesthetic with high-fashion typography and sparkling celebratory bursts.',
+        },
+        'birthday-royal-rose': {
+          name: 'Royal Rose Celebration',
+          tagline: 'Velvet rose, warm gold & fluttering butterflies',
+          description:
+            'Radiant rose-petal pink and warm champagne gold designed for elegant, joyful birthday celebrations.',
         },
       },
       features: [
@@ -1763,6 +1819,18 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         'royal-ribbons': {
           name: 'Golden Dust & Hearts',
           desc: 'Shimmering gold motes paired with delicate floating hearts',
+        },
+        'golden-butterflies': {
+          name: 'Golden Butterflies',
+          desc: 'Graceful fluttering butterflies gliding upward in gold and accent hues',
+        },
+        'firework-sparks': {
+          name: 'Celebration Fireworks',
+          desc: 'Radiant golden firework bursts and celebratory sparkles',
+        },
+        'aurora-glow': {
+          name: 'Aurora Silk Glow',
+          desc: 'Dreamy slow-moving luminous silk light orbs behind your invitation',
         },
         none: {
           name: 'None (Static Background)',
