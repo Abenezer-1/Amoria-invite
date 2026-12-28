@@ -15,6 +15,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import { CornerFloral, DecorativeDivider } from './DecorativeOrnament';
 import { OpeningEnvelopeScreen } from './OpeningEnvelopeScreen';
+import { OpeningTransitionOverlay } from './OpeningTransitionOverlay';
 import { CountdownSection } from './CountdownSection';
 import { PhotoGallery } from './PhotoGallery';
 import { ScheduleAndMapSection } from './ScheduleAndMapSection';
@@ -39,6 +40,7 @@ export function WeddingInvitationView({
   const isBirthday = eventType === 'birthday';
   const { groomName, brideName, pairLabel } = getLocalizedCoupleNames(wedding, locale);
   const [isOpened, setIsOpened] = useState(startOpened);
+  const [openingTransitionActive, setOpeningTransitionActive] = useState(false);
   const [musicGestureTriggered, setMusicGestureTriggered] = useState(startOpened);
   const mainRef = useRef<HTMLElement | null>(null);
   const scrollCleanupRef = useRef<(() => void) | null>(null);
@@ -141,6 +143,7 @@ export function WeddingInvitationView({
       : '';
 
   const handleOpenInvitation = () => {
+    setOpeningTransitionActive(true);
     setIsOpened(true);
     setMusicGestureTriggered(true);
   };
@@ -195,6 +198,17 @@ export function WeddingInvitationView({
           />
         )}
       </AnimatePresence>
+
+      {/* Animated transition overlay from envelope card to invitation page */}
+      {openingTransitionActive && (
+        <OpeningTransitionOverlay
+          effect={theme.openingEffect ?? 'curtain-reveal'}
+          eventType={eventType}
+          theme={theme}
+          isDark={dark}
+          onComplete={() => setOpeningTransitionActive(false)}
+        />
+      )}
 
       {/* Main Invitation Body */}
       {isOpened && (
