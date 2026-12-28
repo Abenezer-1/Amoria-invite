@@ -1162,6 +1162,14 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           name: 'የክብር ማኅተም መክፈቻ',
           desc: 'የሰም ማኅተሙ አብርቶ ካርዱ በለስላሳ ሁኔታ ይዘረጋል',
         },
+        'floral-gate': {
+          name: 'የንጉሣዊ በር መክፈቻ',
+          desc: 'ወርቃማ የአትክልት በሮች ከአበባ ቅጠሎች ጋር ይከፈታሉ',
+        },
+        'butterfly-swarm': {
+          name: 'የቢራቢሮዎች ሽግግር',
+          desc: 'ውብ ወርቃማ ቢራቢሮዎች እየበረሩ ጥሪውን ይገልጣሉ',
+        },
       },
       settingsSectionTitle: 'URL Slug፣ አገልግሎቶች እና SEO',
       settingsSectionDesc: 'ልዩ ህዝባዊ አድራሻውን፣ የሚታዩ ክፍሎችን፣ የጊዜ ገደብ እና የSEO መረጃዎችን ያቀናብሩ።',
@@ -1879,6 +1887,14 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         'envelope-fold': {
           name: 'Royal Seal Unfold',
           desc: 'Smooth 3D perspective lift as the invitation unfolds',
+        },
+        'floral-gate': {
+          name: 'Royal Garden Gates',
+          desc: 'Ornate double gold gates swing open with drifting petals',
+        },
+        'butterfly-swarm': {
+          name: 'Butterfly Cascade',
+          desc: 'A shimmering wave of butterflies sweeps across to reveal the invite',
         },
       },
       settingsSectionTitle: 'URL Slug, Features & SEO Settings',
