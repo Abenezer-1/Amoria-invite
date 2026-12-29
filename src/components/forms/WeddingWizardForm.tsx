@@ -245,7 +245,7 @@ export function WeddingWizardForm({
         form.setValue('wedding_title', 'የክርስትና ጥሪ');
         form.setValue(
           'intro_message',
-          'የልጃችንን የክርስትና በዓል እና የመንፈሳዊ አባት ምደባ ስነ-ስርዓት ከቤተሰቦቻችን ጋር አብረውን እንዲያከብሩ በደስታ ጋብዘንዎታል።'
+          'የልጃችንን የክርስትና በዓል ስነ-ስርዓት ከቤተሰቦቻችን ጋር አብረውን እንዲያከብሩ በደስታ ጋብዘንዎታል።'
         );
         form.setValue(
           'invitation_message',
