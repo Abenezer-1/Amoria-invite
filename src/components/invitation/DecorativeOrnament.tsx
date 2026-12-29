@@ -15,6 +15,51 @@ export function DecorativeDivider({
 }: DecorativeOrnamentProps) {
   if (variant === 'none') return null;
 
+  if (variant === 'christian-cross') {
+    return (
+      <div className={`flex items-center justify-center gap-3 ${className}`}>
+        <span className="h-px w-14 opacity-45" style={{ backgroundColor: primaryColor }} />
+        <svg width="46" height="32" viewBox="0 0 46 32" fill="none" aria-hidden="true">
+          {/* Left olive leaf */}
+          <path
+            d="M4 16C8 12 12 12 15 16C12 20 8 20 4 16Z"
+            fill={secondaryColor}
+            fillOpacity="0.6"
+          />
+          {/* Right olive leaf */}
+          <path
+            d="M42 16C38 12 34 12 31 16C34 20 38 20 42 16Z"
+            fill={secondaryColor}
+            fillOpacity="0.6"
+          />
+          {/* Ornate Ethiopian/Christian Cross */}
+          <path
+            d="M23 3V29M14 13H32"
+            stroke={primaryColor}
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <circle cx="23" cy="3" r="1.8" fill={primaryColor} />
+          <circle cx="23" cy="29" r="1.8" fill={primaryColor} />
+          <circle cx="14" cy="13" r="1.8" fill={primaryColor} />
+          <circle cx="32" cy="13" r="1.8" fill={primaryColor} />
+          <rect
+            x="20.2"
+            y="10.2"
+            width="5.6"
+            height="5.6"
+            transform="rotate(45 23 13)"
+            fill={primaryColor}
+            fillOpacity="0.35"
+            stroke={primaryColor}
+            strokeWidth="1.2"
+          />
+        </svg>
+        <span className="h-px w-14 opacity-45" style={{ backgroundColor: primaryColor }} />
+      </div>
+    );
+  }
+
   if (variant === 'minimal-lines') {
     return (
       <div className={`flex items-center justify-center gap-4 ${className}`}>
@@ -240,6 +285,41 @@ export function CornerFloral({
     'bottom-left': 'bottom-3 left-3',
     'bottom-right': 'bottom-3 right-3',
   };
+
+  if (variant === 'christian-cross') {
+    return (
+      <svg
+        width="82"
+        height="82"
+        viewBox="0 0 82 82"
+        fill="none"
+        className={`pointer-events-none absolute opacity-45 ${posClassMap[position]}`}
+        style={{ transform: transformMap[position] }}
+        aria-hidden="true"
+      >
+        <path
+          d="M4 52V14C4 8.5 8.5 4 14 4H52"
+          stroke={primaryColor}
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M10 40V16C10 12.7 12.7 10 16 10H40"
+          stroke={secondaryColor}
+          strokeWidth="1"
+          strokeDasharray="3 3"
+        />
+        {/* Corner miniature cross */}
+        <path d="M22 14V30M15 21H29" stroke={primaryColor} strokeWidth="2" strokeLinecap="round" />
+        <circle cx="22" cy="14" r="1.4" fill={primaryColor} />
+        <circle cx="22" cy="30" r="1.4" fill={primaryColor} />
+        <circle cx="15" cy="21" r="1.4" fill={primaryColor} />
+        <circle cx="29" cy="21" r="1.4" fill={primaryColor} />
+        <circle cx="48" cy="10" r="2.2" fill={secondaryColor} />
+        <circle cx="10" cy="48" r="2.2" fill={secondaryColor} />
+      </svg>
+    );
+  }
 
   if (variant === 'habesha-tilet') {
     return (

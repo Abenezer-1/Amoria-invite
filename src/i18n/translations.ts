@@ -1257,6 +1257,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           name: 'የቢራቢሮዎች ሽግግር',
           desc: 'ውብ ወርቃማ ቢራቢሮዎች እየበረሩ ጥሪውን ይገልጣሉ',
         },
+        'sacred-cross': {
+          name: 'የተቀደሰ መስቀል እና ብርሃን',
+          desc: 'ወርቃማ የክርስትና መስቀልና የወይራ በረከት እያበራ ጥሪውን ይገልጣል',
+        },
       },
       settingsSectionTitle: 'URL Slug፣ አገልግሎቶች እና SEO',
       settingsSectionDesc: 'ልዩ ህዝባዊ አድራሻውን፣ የሚታዩ ክፍሎችን፣ የጊዜ ገደብ እና የSEO መረጃዎችን ያቀናብሩ።',
@@ -2041,6 +2045,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         'butterfly-swarm': {
           name: 'Butterfly Cascade',
           desc: 'A shimmering wave of butterflies sweeps across to reveal the invite',
+        },
+        'sacred-cross': {
+          name: 'Sacred Cross & Blessing',
+          desc: 'Radiant Christian cross and olive leaves unveil the Christening invite',
         },
       },
       settingsSectionTitle: 'URL Slug, Features & SEO Settings',

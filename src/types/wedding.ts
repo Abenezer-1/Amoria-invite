@@ -45,6 +45,7 @@ export type DecorativeElement =
   | 'habesha-tilet'
   | 'olive-wreath'
   | 'birthday-festive'
+  | 'christian-cross'
   | 'none';
 
 export type BackgroundEffect =
@@ -64,7 +65,8 @@ export type OpeningEffect =
   | 'card-burst'
   | 'envelope-fold'
   | 'floral-gate'
-  | 'butterfly-swarm';
+  | 'butterfly-swarm'
+  | 'sacred-cross';
 
 export type PhotoCategory = 'cover' | 'groom' | 'bride' | 'couple' | 'gallery';
 

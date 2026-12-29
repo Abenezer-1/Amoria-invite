@@ -356,9 +356,9 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
       textColor: '#261b12',
       fontCombination: 'ethiopian-royal',
       buttonStyle: 'pill-gold',
-      decorativeElements: 'habesha-tilet',
+      decorativeElements: 'christian-cross',
       backgroundEffect: 'champagne-shimmer',
-      openingEffect: 'curtain-reveal',
+      openingEffect: 'sacred-cross',
     },
   },
   'christening-heavenly': {
@@ -377,9 +377,9 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
       textColor: '#172536',
       fontCombination: 'royal-serif',
       buttonStyle: 'soft-rounded',
-      decorativeElements: 'celestial-gold',
+      decorativeElements: 'christian-cross',
       backgroundEffect: 'aurora-glow',
-      openingEffect: 'floral-gate',
+      openingEffect: 'sacred-cross',
     },
   },
   'christening-blessing': {
@@ -487,6 +487,7 @@ export const DECORATIVE_ELEMENT_OPTIONS: {
   { value: 'habesha-tilet', label: 'Habesha Tilet Geometric' },
   { value: 'olive-wreath', label: 'Olive & Botanical Wreath' },
   { value: 'birthday-festive', label: 'Festive Stars & Confetti' },
+  { value: 'christian-cross', label: 'Sacred Cross & Olive' },
   { value: 'none', label: 'None (Clean)' },
 ];
 
@@ -515,6 +516,7 @@ export const OPENING_EFFECT_OPTIONS: {
   { value: 'envelope-fold', label: 'Royal Seal Unfold' },
   { value: 'floral-gate', label: 'Royal Garden Gates' },
   { value: 'butterfly-swarm', label: 'Butterfly Cascade' },
+  { value: 'sacred-cross', label: 'Sacred Cross & Blessing' },
 ];
 
 export function resolveThemeSettings(
