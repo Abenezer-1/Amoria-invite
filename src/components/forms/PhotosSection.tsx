@@ -44,6 +44,7 @@ export function PhotosSection({ form, weddingId, hostDashboardToken }: Props) {
 
   const eventType = watch('event_type');
   const isBirthday = eventType === 'birthday';
+  const isChristening = eventType === 'christening';
   const categoryKeys: PhotoCategory[] = isBirthday
     ? ['cover', 'groom', 'gallery']
     : CATEGORY_KEYS;
@@ -142,10 +143,18 @@ export function PhotosSection({ form, weddingId, hostDashboardToken }: Props) {
     <div className="space-y-6">
       <div>
         <h3 className="text-lg font-semibold text-stone-900">
-          {isBirthday ? t.wizard.birthdayPhotosTitle : t.wizard.photosSectionTitle}
+          {isBirthday
+            ? t.wizard.birthdayPhotosTitle
+            : isChristening
+              ? t.wizard.christeningPhotosTitle
+              : t.wizard.photosSectionTitle}
         </h3>
         <p className="text-sm text-stone-500">
-          {isBirthday ? t.wizard.birthdayPhotosDesc : t.wizard.photosSectionDesc}
+          {isBirthday
+            ? t.wizard.birthdayPhotosDesc
+            : isChristening
+              ? t.wizard.christeningPhotosDesc
+              : t.wizard.photosSectionDesc}
         </p>
       </div>
 

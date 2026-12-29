@@ -29,6 +29,7 @@ export function CountdownSection({
 }: CountdownSectionProps) {
   const { t } = useLanguage();
   const isBirthday = eventType === 'birthday';
+  const isChristening = eventType === 'christening';
   const countdown = useCountdown(weddingDate, weddingStartTime, timezone, true);
   const fonts = FONT_COMBINATIONS[theme.fontCombination];
   const dark = isDarkTheme(theme, templateKey);
@@ -57,7 +58,11 @@ export function CountdownSection({
           {t.invitation.saveTheDate}
         </p>
         <h2 className={`${fonts.displayClass} mt-2 text-3xl sm:text-4xl font-semibold`}>
-          {isBirthday ? t.invitation.birthdayCountingDown : t.invitation.countingDown}
+          {isBirthday
+            ? t.invitation.birthdayCountingDown
+            : isChristening
+              ? t.invitation.christeningCountingDown
+              : t.invitation.countingDown}
         </h2>
         <DecorativeDivider
           variant={theme.decorativeElements}
@@ -86,7 +91,9 @@ export function CountdownSection({
             <p className={`${fonts.bodyClass} mt-2 text-sm sm:text-base opacity-80`}>
               {isBirthday
                 ? t.invitation.birthdayArrivedDesc(groomName)
-                : t.invitation.celebrationArrivedDesc(groomName, brideName)}
+                : isChristening
+                  ? t.invitation.christeningArrivedDesc(groomName)
+                  : t.invitation.celebrationArrivedDesc(groomName, brideName)}
             </p>
           </motion.div>
         ) : (

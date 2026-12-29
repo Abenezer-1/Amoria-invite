@@ -29,6 +29,18 @@ export function generateWeddingSlug(
     return clean ? `${clean}-birthday` : 'birthday-celebration';
   }
 
+  if (eventType === 'christening') {
+    if (primary) {
+      return `${primary}-christening`;
+    }
+    const clean = groomName
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    return clean ? `${clean}-christening` : 'christening-celebration';
+  }
+
   const groom = primary;
   const bride = normalize(brideName);
 

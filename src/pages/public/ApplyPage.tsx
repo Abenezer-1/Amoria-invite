@@ -73,6 +73,7 @@ export function ApplyPage() {
 
   const eventType = watch('event_type');
   const isBirthday = eventType === 'birthday';
+  const isChristening = eventType === 'christening';
   const phoneCountry = watch('applicant_phone_country');
   const selectedCountry = getCountryPhoneOption(phoneCountry);
 
@@ -260,12 +261,12 @@ export function ApplyPage() {
                     {t.wizard.eventTypeLabel}
                   </p>
                 </div>
-                <div className="inline-flex rounded-xl border border-stone-200 bg-stone-50 p-1">
+                <div className="inline-flex flex-wrap rounded-xl border border-stone-200 bg-stone-50 p-1 gap-1">
                   <button
                     type="button"
                     onClick={() => handleEventTypeSelect('wedding')}
-                    className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
-                      !isBirthday
+                    className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                      !isBirthday && !isChristening
                         ? 'bg-amber-700 text-white shadow-xs'
                         : 'text-stone-600 hover:text-stone-900'
                     }`}
@@ -276,7 +277,7 @@ export function ApplyPage() {
                   <button
                     type="button"
                     onClick={() => handleEventTypeSelect('birthday')}
-                    className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
                       isBirthday
                         ? 'bg-amber-700 text-white shadow-xs'
                         : 'text-stone-600 hover:text-stone-900'
@@ -284,6 +285,18 @@ export function ApplyPage() {
                   >
                     <PartyPopper className="h-3.5 w-3.5" />
                     <span>{t.wizard.eventTypeBirthday}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleEventTypeSelect('christening')}
+                    className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                      isChristening
+                        ? 'bg-amber-700 text-white shadow-xs'
+                        : 'text-stone-600 hover:text-stone-900'
+                    }`}
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span>{t.wizard.eventTypeChristening}</span>
                   </button>
                 </div>
               </div>
@@ -302,11 +315,17 @@ export function ApplyPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className={labelCls}>
-                      {isBirthday ? t.wizard.celebrantNameEn : t.wizard.groomNameEn} *
+                      {isBirthday
+                        ? t.wizard.celebrantNameEn
+                        : isChristening
+                          ? t.wizard.babyNameEn
+                          : t.wizard.groomNameEn} *
                     </label>
                     <input
                       type="text"
-                      placeholder={isBirthday ? 'Dawit Bekele' : 'Abebe Kebede'}
+                      placeholder={
+                        isBirthday ? 'Dawit Bekele' : isChristening ? 'Samuel Abebe' : 'Abebe Kebede'
+                      }
                       {...register('groom_name')}
                       className={inputCls}
                     />
@@ -317,11 +336,17 @@ export function ApplyPage() {
 
                   <div>
                     <label className={labelCls}>
-                      {isBirthday ? t.wizard.celebrantNameAm : t.wizard.groomNameAm} *
+                      {isBirthday
+                        ? t.wizard.celebrantNameAm
+                        : isChristening
+                          ? t.wizard.babyNameAm
+                          : t.wizard.groomNameAm} *
                     </label>
                     <input
                       type="text"
-                      placeholder={isBirthday ? 'ዳዊት በቀለ' : 'አበበ ከበደ'}
+                      placeholder={
+                        isBirthday ? 'ዳዊት በቀለ' : isChristening ? 'ሳሙኤል አበበ' : 'አበበ ከበደ'
+                      }
                       {...register('groom_name_am')}
                       className={inputCls}
                     />
@@ -336,10 +361,12 @@ export function ApplyPage() {
                 {!isBirthday ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className={labelCls}>{t.wizard.brideNameEn} *</label>
+                      <label className={labelCls}>
+                        {isChristening ? t.wizard.godfatherNameEn : `${t.wizard.brideNameEn} *`}
+                      </label>
                       <input
                         type="text"
-                        placeholder="Almaz Tadesse"
+                        placeholder={isChristening ? 'Yohannes Tesfaye' : 'Almaz Tadesse'}
                         {...register('bride_name')}
                         className={inputCls}
                       />
@@ -351,10 +378,12 @@ export function ApplyPage() {
                     </div>
 
                     <div>
-                      <label className={labelCls}>{t.wizard.brideNameAm} *</label>
+                      <label className={labelCls}>
+                        {isChristening ? t.wizard.godfatherNameAm : `${t.wizard.brideNameAm} *`}
+                      </label>
                       <input
                         type="text"
-                        placeholder="አልማዝ ታደሰ"
+                        placeholder={isChristening ? 'ዮሐንስ ተስፋዬ' : 'አልማዝ ታደሰ'}
                         {...register('bride_name_am')}
                         className={inputCls}
                       />
@@ -387,7 +416,11 @@ export function ApplyPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
                     <label className={labelCls}>
-                      {isBirthday ? t.wizard.birthdayDate : t.wizard.weddingDate} *
+                      {isBirthday
+                        ? t.wizard.birthdayDate
+                        : isChristening
+                          ? t.wizard.christeningDate
+                          : t.wizard.weddingDate} *
                     </label>
                     <input type="date" {...register('event_date')} className={inputCls} />
                     {errors.event_date && (

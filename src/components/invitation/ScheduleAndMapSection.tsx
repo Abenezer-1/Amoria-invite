@@ -75,7 +75,9 @@ export function ScheduleAndMapSection({
             <h2 className={`${fonts.displayClass} mt-2 text-3xl sm:text-4xl font-semibold`}>
               {eventType === 'birthday'
                 ? t.invitation.birthdaySchedule
-                : t.invitation.weddingSchedule}
+                : eventType === 'christening'
+                  ? t.invitation.christeningSchedule
+                  : t.invitation.weddingSchedule}
             </h2>
             <DecorativeDivider
               variant={theme.decorativeElements}

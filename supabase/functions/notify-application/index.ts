@@ -8,7 +8,7 @@ const corsHeaders = {
 };
 
 interface ApplicationNotificationPayload {
-  event_type: 'wedding' | 'birthday';
+  event_type: 'wedding' | 'birthday' | 'christening';
   celebrant_age?: number | null;
   groom_name: string;
   groom_name_am: string;
@@ -61,15 +61,24 @@ Deno.serve(async (req: Request) => {
   try {
     const body = (await req.json()) as ApplicationNotificationPayload;
     const isBirthday = body.event_type === 'birthday';
-    const eventLabel = isBirthday ? 'Birthday Invitation' : 'Wedding Invitation';
+    const isChristening = body.event_type === 'christening';
+    const eventLabel = isBirthday
+      ? 'Birthday Invitation'
+      : isChristening
+        ? 'Christening (Christina) Invitation'
+        : 'Wedding Invitation';
 
     const namesEn = isBirthday
       ? `${body.groom_name}${body.celebrant_age ? ` (Age ${body.celebrant_age})` : ''}`
-      : `${body.groom_name} & ${body.bride_name || ''}`;
+      : isChristening
+        ? `${body.groom_name}${body.bride_name ? ` (Godfather: ${body.bride_name})` : ''}`
+        : `${body.groom_name} & ${body.bride_name || ''}`;
 
     const namesAm = isBirthday
       ? body.groom_name_am
-      : `${body.groom_name_am} እና ${body.bride_name_am || ''}`;
+      : isChristening
+        ? `${body.groom_name_am}${body.bride_name_am ? ` (የክርስትና አባት፡ ${body.bride_name_am})` : ''}`
+        : `${body.groom_name_am} እና ${body.bride_name_am || ''}`;
 
     const subject = `New ${eventLabel} Request: ${namesEn}`;
 

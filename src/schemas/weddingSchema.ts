@@ -98,7 +98,7 @@ export const themeSettingsSchema = z.object({
 export const weddingFormSchema = z
   .object({
     // Event type
-    event_type: z.enum(['wedding', 'birthday']).default('wedding'),
+    event_type: z.enum(['wedding', 'birthday', 'christening']).default('wedding'),
     celebrant_age: z
       .union([z.number().int().min(1).max(150), z.nan(), z.null()])
       .optional()
@@ -174,6 +174,9 @@ export const weddingFormSchema = z
       'birthday-garden',
       'birthday-gatsby',
       'birthday-royal-rose',
+      'christening-habesha',
+      'christening-heavenly',
+      'christening-blessing',
     ])
     .default('classic-royal'),
   theme_settings: themeSettingsSchema,
@@ -243,7 +246,7 @@ export type RsvpSubmissionValues = z.infer<typeof rsvpSubmissionSchema>;
 
 export const clientApplicationSchema = z
   .object({
-    event_type: z.enum(['wedding', 'birthday']).default('wedding'),
+    event_type: z.enum(['wedding', 'birthday', 'christening']).default('wedding'),
     celebrant_age: z
       .union([z.coerce.number().int().min(1).max(150), z.nan(), z.null()])
       .optional()

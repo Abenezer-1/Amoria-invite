@@ -20,26 +20,41 @@ export function CoupleInfoSection({ form }: Props) {
 
   const eventType = watch('event_type');
   const isBirthday = eventType === 'birthday';
+  const isChristening = eventType === 'christening';
 
   return (
     <div className="space-y-6">
       <div>
         <h3 className="text-lg font-semibold text-stone-900">
-          {isBirthday ? t.wizard.birthdaySectionTitle : t.wizard.coupleSectionTitle}
+          {isBirthday
+            ? t.wizard.birthdaySectionTitle
+            : isChristening
+              ? t.wizard.christeningSectionTitle
+              : t.wizard.coupleSectionTitle}
         </h3>
         <p className="text-sm text-stone-500">
-          {isBirthday ? t.wizard.birthdaySectionDesc : t.wizard.coupleSectionDesc}
+          {isBirthday
+            ? t.wizard.birthdaySectionDesc
+            : isChristening
+              ? t.wizard.christeningSectionDesc
+              : t.wizard.coupleSectionDesc}
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label className={labelCls}>
-            {isBirthday ? t.wizard.celebrantNameEn : t.wizard.groomNameEn}
+            {isBirthday
+              ? t.wizard.celebrantNameEn
+              : isChristening
+                ? t.wizard.babyNameEn
+                : t.wizard.groomNameEn}
           </label>
           <input
             type="text"
-            placeholder={isBirthday ? 'Dawit Bekele' : 'Abebe Kebede'}
+            placeholder={
+              isBirthday ? 'Dawit Bekele' : isChristening ? 'Samuel Abebe' : 'Abebe Kebede'
+            }
             {...register('groom_name')}
             className={inputCls}
           />
@@ -50,11 +65,17 @@ export function CoupleInfoSection({ form }: Props) {
 
         <div>
           <label className={labelCls}>
-            {isBirthday ? t.wizard.celebrantNameAm : t.wizard.groomNameAm}
+            {isBirthday
+              ? t.wizard.celebrantNameAm
+              : isChristening
+                ? t.wizard.babyNameAm
+                : t.wizard.groomNameAm}
           </label>
           <input
             type="text"
-            placeholder={isBirthday ? 'ዳዊት በቀለ' : 'አበበ ከበደ'}
+            placeholder={
+              isBirthday ? 'ዳዊት በቀለ' : isChristening ? 'ሳሙኤል አበበ' : 'አበበ ከበደ'
+            }
             {...register('groom_name_am')}
             className={inputCls}
           />
@@ -67,10 +88,12 @@ export function CoupleInfoSection({ form }: Props) {
       {!isBirthday && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className={labelCls}>{t.wizard.brideNameEn}</label>
+            <label className={labelCls}>
+              {isChristening ? t.wizard.godfatherNameEn : t.wizard.brideNameEn}
+            </label>
             <input
               type="text"
-              placeholder="Almaz Tadesse"
+              placeholder={isChristening ? 'Yohannes Tesfaye' : 'Almaz Tadesse'}
               {...register('bride_name')}
               className={inputCls}
             />
@@ -80,10 +103,12 @@ export function CoupleInfoSection({ form }: Props) {
           </div>
 
           <div>
-            <label className={labelCls}>{t.wizard.brideNameAm}</label>
+            <label className={labelCls}>
+              {isChristening ? t.wizard.godfatherNameAm : t.wizard.brideNameAm}
+            </label>
             <input
               type="text"
-              placeholder="አልማዝ ታደሰ"
+              placeholder={isChristening ? 'ዮሐንስ ተስፋዬ' : 'አልማዝ ታደሰ'}
               {...register('bride_name_am')}
               className={inputCls}
             />
@@ -118,11 +143,15 @@ export function CoupleInfoSection({ form }: Props) {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className={labelCls}>{t.wizard.groomDesc}</label>
+            <label className={labelCls}>
+              {isChristening ? t.wizard.babyDesc : t.wizard.groomDesc}
+            </label>
             <textarea rows={2} {...register('groom_description')} className={inputCls} />
           </div>
           <div>
-            <label className={labelCls}>{t.wizard.brideDesc}</label>
+            <label className={labelCls}>
+              {isChristening ? t.wizard.godfatherDesc : t.wizard.brideDesc}
+            </label>
             <textarea rows={2} {...register('bride_description')} className={inputCls} />
           </div>
         </div>
@@ -131,7 +160,11 @@ export function CoupleInfoSection({ form }: Props) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label className={labelCls}>
-            {isBirthday ? t.wizard.birthdayTitle : t.wizard.weddingTitle}
+            {isBirthday
+              ? t.wizard.birthdayTitle
+              : isChristening
+                ? t.wizard.christeningTitle
+                : t.wizard.weddingTitle}
           </label>
           <input type="text" {...register('wedding_title')} className={inputCls} />
           {errors.wedding_title && (
@@ -141,7 +174,11 @@ export function CoupleInfoSection({ form }: Props) {
 
         <div>
           <label className={labelCls}>
-            {isBirthday ? t.wizard.hostNames : t.wizard.familyNames}
+            {isBirthday
+              ? t.wizard.hostNames
+              : isChristening
+                ? t.wizard.parentsNames
+                : t.wizard.familyNames}
           </label>
           <input type="text" {...register('family_names')} className={inputCls} />
         </div>
@@ -164,7 +201,11 @@ export function CoupleInfoSection({ form }: Props) {
 
       <div>
         <label className={labelCls}>
-          {isBirthday ? t.wizard.birthdayStory : t.wizard.loveStory}
+          {isBirthday
+            ? t.wizard.birthdayStory
+            : isChristening
+              ? t.wizard.christeningStory
+              : t.wizard.loveStory}
         </label>
         <textarea rows={4} {...register('love_story')} className={inputCls} />
       </div>

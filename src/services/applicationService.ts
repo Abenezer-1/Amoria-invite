@@ -151,8 +151,14 @@ export async function createInvitationFromApplication(
 ): Promise<FullWeddingInvitation> {
   assertSupabaseConfigured();
 
-  const eventType: EventType = application.event_type === 'birthday' ? 'birthday' : 'wedding';
+  const eventType: EventType =
+    application.event_type === 'birthday'
+      ? 'birthday'
+      : application.event_type === 'christening'
+        ? 'christening'
+        : 'wedding';
   const isBirthday = eventType === 'birthday';
+  const isChristening = eventType === 'christening';
   const templateKey = getDefaultTemplateForEventType(eventType);
   const themePreset = THEME_PRESETS[templateKey];
 
@@ -172,20 +178,30 @@ export async function createInvitationFromApplication(
     bride_name_am: isBirthday ? '' : application.bride_name_am ?? '',
     groom_description: '',
     bride_description: '',
-    wedding_title: isBirthday ? 'የልደት በዓል ጥሪ' : 'የሰርግ ጥሪ',
+    wedding_title: isBirthday
+      ? 'የልደት በዓል ጥሪ'
+      : isChristening
+        ? 'የክርስትና ጥሪ'
+        : 'የሰርግ ጥሪ',
     intro_message: isBirthday
       ? 'የልደት በዓላችንን ከቤተሰቦቻችንና ከወዳጆቻችን ጋር በደስታ እንዲያከብሩ ተጋብዘዋል።'
-      : 'የአዲስ ሕይወታችንን ጅማሬ ከቤተሰቦቻችን ጋር በመሆን አብረውን እንዲያከብሩ በደስታ ጋብዘንዎታል።',
+      : isChristening
+        ? 'የልጃችንን የክርስትና በዓል እና የመንፈሳዊ አባት ምደባ ስነ-ስርዓት ከቤተሰቦቻችን ጋር አብረውን እንዲያከብሩ በደስታ ጋብዘንዎታል።'
+        : 'የአዲስ ሕይወታችንን ጅማሬ ከቤተሰቦቻችን ጋር በመሆን አብረውን እንዲያከብሩ በደስታ ጋብዘንዎታል።',
     family_names: '',
     love_story: '',
     invitation_message: isBirthday
       ? 'በዚህ ልዩ የልደት በዓል ቀን አብረውን ሆነው ደስታችንን እንዲጋሩ በአክብሮት ጋብዘንዎታል።'
-      : 'በዚህ የተቀደሰ የሰርጋችን ቀን መገኘትዎ ለእኛ ታላቅ ክብር እና ደስታ ነው።',
+      : isChristening
+        ? 'በዚህ የተቀደሰ የክርስትና ቀን መገኘትዎና ጸሎትዎ ለልጃችን እና ለቤተሰባችን ታላቅ በረከት እና ደስታ ነው።'
+        : 'በዚህ የተቀደሰ የሰርጋችን ቀን መገኘትዎ ለእኛ ታላቅ ክብር እና ደስታ ነው።',
     quote_text: '',
     quote_author: '',
     closing_message: isBirthday
       ? 'በዚህ አስደሳች ቀን አብረን ለማክበር በጉጉት እንጠብቅዎታለን።'
-      : 'በዚህ ታላቅ ቀን አብረን ለማክበር በጉጉት እንጠብቅዎታለን።',
+      : isChristening
+        ? 'በዚህ የተባረከ የክርስትና ቀን አብረን ለማክበር በጉጉት እንጠብቅዎታለን።'
+        : 'በዚህ ታላቅ ቀን አብረን ለማክበር በጉጉት እንጠብቅዎታለን።',
     thank_you_message: 'በምስጋና እና በፍቅር',
     wedding_date: application.event_date,
     wedding_start_time: application.event_start_time?.slice(0, 5) || '10:00',
@@ -195,7 +211,11 @@ export async function createInvitationFromApplication(
     events: application.venue_name
       ? [
           {
-            event_name: isBirthday ? 'Birthday Celebration' : 'Wedding Ceremony',
+            event_name: isBirthday
+              ? 'Birthday Celebration'
+              : isChristening
+                ? 'Christening Ceremony'
+                : 'Wedding Ceremony',
             venue_name: application.venue_name,
             address: application.venue_name,
             google_maps_url: '',
@@ -210,7 +230,11 @@ export async function createInvitationFromApplication(
     cover_image_url: '',
     photos: [],
     music_enabled: false,
-    music_title: isBirthday ? 'Birthday Soundtrack' : 'Wedding Soundtrack',
+    music_title: isBirthday
+      ? 'Birthday Soundtrack'
+      : isChristening
+        ? 'Christening Hymn'
+        : 'Wedding Soundtrack',
     music_url: '',
     music_storage_path: null,
     music_volume: 0.6,

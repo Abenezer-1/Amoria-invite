@@ -13,6 +13,7 @@ import {
   PlusCircle,
   RefreshCw,
   Share2,
+  Sparkles,
   Trash2,
   User,
   XCircle,
@@ -187,6 +188,7 @@ export function ApplicationsPage() {
         <div className="space-y-4">
           {filtered.map((app) => {
             const isBirthday = app.event_type === 'birthday';
+            const isChristening = app.event_type === 'christening';
             const isCreating = creatingId === app.id;
             const statusColor =
               app.status === 'created'
@@ -212,12 +214,16 @@ export function ApplicationsPage() {
                       <span className="inline-flex items-center gap-1 rounded-full bg-stone-100 px-2.5 py-0.5 text-[11px] font-semibold text-stone-700">
                         {isBirthday ? (
                           <PartyPopper className="h-3 w-3 text-amber-700" />
+                        ) : isChristening ? (
+                          <Sparkles className="h-3 w-3 text-amber-700" />
                         ) : (
                           <Heart className="h-3 w-3 text-amber-700" />
                         )}
                         {isBirthday
                           ? t.wizard.eventTypeBirthday
-                          : t.wizard.eventTypeWedding}
+                          : isChristening
+                            ? t.wizard.eventTypeChristening
+                            : t.wizard.eventTypeWedding}
                       </span>
                       <span
                         className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${statusColor}`}
@@ -232,12 +238,16 @@ export function ApplicationsPage() {
                     <h3 className="text-lg font-semibold text-stone-900">
                       {isBirthday
                         ? `${app.groom_name}${app.celebrant_age ? ` (${app.celebrant_age})` : ''}`
-                        : `${app.groom_name} & ${app.bride_name ?? ''}`}
+                        : isChristening
+                          ? `${app.groom_name}${app.bride_name ? ` • ${app.bride_name}` : ''}`
+                          : `${app.groom_name} & ${app.bride_name ?? ''}`}
                     </h3>
                     <p className="text-sm text-stone-600">
                       {isBirthday
                         ? app.groom_name_am
-                        : `${app.groom_name_am} እና ${app.bride_name_am ?? ''}`}
+                        : isChristening
+                          ? `${app.groom_name_am}${app.bride_name_am ? ` • ${app.bride_name_am}` : ''}`
+                          : `${app.groom_name_am} እና ${app.bride_name_am ?? ''}`}
                     </p>
                   </div>
 

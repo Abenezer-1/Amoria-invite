@@ -36,8 +36,14 @@ export function WeddingInvitationView({
 }: WeddingInvitationViewProps) {
   const { wedding, photos, events, music } = data;
   const { locale, t } = useLanguage();
-  const eventType = wedding.event_type === 'birthday' ? 'birthday' : 'wedding';
+  const eventType =
+    wedding.event_type === 'birthday'
+      ? 'birthday'
+      : wedding.event_type === 'christening'
+        ? 'christening'
+        : 'wedding';
   const isBirthday = eventType === 'birthday';
+  const isChristening = eventType === 'christening';
   const { groomName, brideName, pairLabel } = getLocalizedCoupleNames(wedding, locale);
   const [isOpened, setIsOpened] = useState(startOpened);
   const [openingTransitionActive, setOpeningTransitionActive] = useState(false);
@@ -282,7 +288,7 @@ export function WeddingInvitationView({
               <h1
                 className={`${fonts.displayClass} mt-5 text-4xl sm:text-6xl md:text-7xl font-semibold leading-[1.1] tracking-tight drop-shadow-sm`}
               >
-                {isBirthday ? (
+                {isBirthday || isChristening ? (
                   <span className="block">{groomName}</span>
                 ) : (
                   <>
@@ -297,6 +303,21 @@ export function WeddingInvitationView({
                   </>
                 )}
               </h1>
+
+              {isChristening && brideName && (
+                <div className="mt-4">
+                  <span
+                    className="inline-flex items-center rounded-full border px-4 py-1 text-xs uppercase tracking-[0.18em] font-semibold backdrop-blur-xs"
+                    style={{
+                      borderColor: heroImage ? 'rgba(255,255,255,0.45)' : `${theme.primaryColor}55`,
+                      backgroundColor: heroImage ? 'rgba(0,0,0,0.3)' : `${theme.primaryColor}14`,
+                      color: heroImage ? '#f5e4bc' : theme.primaryColor,
+                    }}
+                  >
+                    {t.invitation.christeningGodfatherLabel}: {brideName}
+                  </span>
+                </div>
+              )}
 
               {isBirthday && wedding.celebrant_age && wedding.celebrant_age > 0 && (
                 <div className="mt-4">
@@ -403,7 +424,11 @@ export function WeddingInvitationView({
                 {t.invitation.withJoyBlessings}
               </p>
               <h2 className={`${fonts.displayClass} mt-2 text-3xl sm:text-4xl font-semibold`}>
-                {isBirthday ? t.invitation.birthdayInvitationTitle : t.invitation.ourInvitation}
+                {isBirthday
+                  ? t.invitation.birthdayInvitationTitle
+                  : isChristening
+                    ? t.invitation.christeningInvitationTitle
+                    : t.invitation.ourInvitation}
               </h2>
               <DecorativeDivider
                 variant={theme.decorativeElements}
@@ -471,7 +496,7 @@ export function WeddingInvitationView({
                         className="text-[11px] uppercase tracking-[0.18em]"
                         style={{ color: theme.primaryColor }}
                       >
-                        {t.invitation.theGroom}
+                        {isChristening ? t.invitation.christeningBaby : t.invitation.theGroom}
                       </p>
                       <h3 className={`${fonts.displayClass} mt-1 text-2xl font-semibold`}>
                         {groomName}
@@ -500,7 +525,9 @@ export function WeddingInvitationView({
                         className="text-[11px] uppercase tracking-[0.18em]"
                         style={{ color: theme.primaryColor }}
                       >
-                        {t.invitation.theBride}
+                        {isChristening
+                          ? t.invitation.christeningGodfatherLabel
+                          : t.invitation.theBride}
                       </p>
                       <h3 className={`${fonts.displayClass} mt-1 text-2xl font-semibold`}>
                         {brideName}
@@ -524,7 +551,11 @@ export function WeddingInvitationView({
                     className="text-xs uppercase tracking-[0.2em] font-medium"
                     style={{ color: theme.primaryColor }}
                   >
-                    {isBirthday ? t.invitation.birthdayStory : t.invitation.ourLoveStory}
+                    {isBirthday
+                      ? t.invitation.birthdayStory
+                      : isChristening
+                        ? t.invitation.christeningStory
+                        : t.invitation.ourLoveStory}
                   </p>
                   <p
                     className={`${fonts.bodyClass} mt-4 text-sm sm:text-base leading-relaxed opacity-85 whitespace-pre-line`}
@@ -636,7 +667,7 @@ export function WeddingInvitationView({
               )}
 
               <h2 className={`${fonts.displayClass} text-3xl sm:text-5xl font-semibold pt-2`}>
-                {isBirthday ? (
+                {isBirthday || isChristening ? (
                   groomName
                 ) : (
                   <>

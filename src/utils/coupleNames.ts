@@ -32,6 +32,13 @@ export function getLocalizedCoupleNames(
   }
 
   const brideName = getLocalizedName(wedding.bride_name, wedding.bride_name_am, locale);
+  if (wedding.event_type === 'christening') {
+    return {
+      groomName,
+      brideName,
+      pairLabel: groomName,
+    };
+  }
   const separator = locale === 'am' ? 'እና' : '&';
   return {
     groomName,
