@@ -294,7 +294,7 @@ export function OpeningTransitionOverlay({
         <motion.div
           initial={{ x: '0%' }}
           animate={{ x: '106%' }}
-          transition={{ duration: 1.45, ease: [0.65, 0, 0.35, 1] }}
+          transition={{ duration: 2.3, ease: [0.65, 0, 0.35, 1] }}
           onAnimationComplete={onComplete}
           className="absolute inset-0"
           style={{
@@ -307,7 +307,7 @@ export function OpeningTransitionOverlay({
         <motion.div
           initial={{ x: '-38vw', y: '-50%' }}
           animate={{ x: '115vw', y: '-50%' }}
-          transition={{ duration: 1.45, ease: [0.45, 0.05, 0.55, 0.95] }}
+          transition={{ duration: 2.3, ease: [0.45, 0.05, 0.55, 0.95] }}
           className="absolute top-1/2 left-0 flex items-center"
         >
           <DecoratedWeddingCarSvg
@@ -325,7 +325,7 @@ export function OpeningTransitionOverlay({
       <motion.div
         initial={{ opacity: 1 }}
         animate={{ opacity: 0 }}
-        transition={{ duration: 1.25, ease: 'easeOut' }}
+        transition={{ duration: 2.0, ease: 'easeOut' }}
         onAnimationComplete={onComplete}
         className="pointer-events-none fixed inset-0 z-[60] flex items-center justify-center overflow-hidden"
         aria-hidden="true"
@@ -333,7 +333,7 @@ export function OpeningTransitionOverlay({
         <motion.div
           initial={{ scale: 0.2, opacity: 0.95 }}
           animate={{ scale: 3.6, opacity: 0 }}
-          transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.85, ease: [0.22, 1, 0.36, 1] }}
           className="absolute h-48 w-48 rounded-full border-4"
           style={{
             borderColor: theme.primaryColor,
@@ -343,7 +343,7 @@ export function OpeningTransitionOverlay({
         <motion.div
           initial={{ scale: 0.15, opacity: 0.8 }}
           animate={{ scale: 2.6, opacity: 0 }}
-          transition={{ duration: 0.95, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="absolute h-36 w-36 rounded-full border-2"
           style={{ borderColor: '#f5dc93' }}
         />
@@ -359,7 +359,7 @@ export function OpeningTransitionOverlay({
               opacity: [1, 1, 0],
               rotate: p.rotate,
             }}
-            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
             className="absolute rounded-full"
             style={{
               width: p.size,
@@ -388,7 +388,7 @@ export function OpeningTransitionOverlay({
         <motion.div
           initial={{ rotateX: 0, opacity: 0.98 }}
           animate={{ rotateX: 115, opacity: 0 }}
-          transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.85, ease: [0.22, 1, 0.36, 1] }}
           onAnimationComplete={onComplete}
           className="absolute inset-0 origin-top shadow-2xl"
           style={{
@@ -410,7 +410,7 @@ export function OpeningTransitionOverlay({
         <motion.div
           initial={{ rotateY: 0, opacity: 1 }}
           animate={{ rotateY: -102, opacity: 0 }}
-          transition={{ duration: 1.35, ease: [0.65, 0, 0.35, 1] }}
+          transition={{ duration: 2.15, ease: [0.65, 0, 0.35, 1] }}
           onAnimationComplete={onComplete}
           className="h-full w-1/2 origin-left border-r-4 flex items-center justify-end pr-4 sm:pr-8 shadow-2xl"
           style={{
@@ -428,7 +428,7 @@ export function OpeningTransitionOverlay({
         <motion.div
           initial={{ rotateY: 0, opacity: 1 }}
           animate={{ rotateY: 102, opacity: 0 }}
-          transition={{ duration: 1.35, ease: [0.65, 0, 0.35, 1] }}
+          transition={{ duration: 2.15, ease: [0.65, 0, 0.35, 1] }}
           className="h-full w-1/2 origin-right border-l-4 flex items-center justify-start pl-4 sm:pl-8 shadow-2xl"
           style={{
             background: isDark
@@ -452,7 +452,7 @@ export function OpeningTransitionOverlay({
         <motion.div
           initial={{ opacity: 0.92 }}
           animate={{ opacity: 0 }}
-          transition={{ duration: 1.35, ease: 'easeOut' }}
+          transition={{ duration: 2.2, ease: 'easeOut' }}
           onAnimationComplete={onComplete}
           className="absolute inset-0"
           style={{ backgroundColor: theme.backgroundColor }}
@@ -467,7 +467,7 @@ export function OpeningTransitionOverlay({
               opacity: [0, 1, 1, 0],
               scale: [0.85, 1.15, 0.95],
             }}
-            transition={{ duration: 1.35, delay: b.delay, ease: 'easeInOut' }}
+            transition={{ duration: 2.15, delay: b.delay, ease: 'easeInOut' }}
             className="absolute left-0"
             style={{ top: `${b.top}%` }}
           >
@@ -492,7 +492,7 @@ export function OpeningTransitionOverlay({
         <motion.div
           initial={{ x: '0%' }}
           animate={{ x: '-104%' }}
-          transition={{ duration: 1.5, delay: 0.35, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 2.15, delay: 0.65, ease: [0.76, 0, 0.24, 1] }}
           onAnimationComplete={onComplete}
           className="absolute inset-y-0 left-0 w-1/2 border-r-2"
           style={{
@@ -505,7 +505,7 @@ export function OpeningTransitionOverlay({
         <motion.div
           initial={{ x: '0%' }}
           animate={{ x: '104%' }}
-          transition={{ duration: 1.5, delay: 0.35, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 2.15, delay: 0.65, ease: [0.76, 0, 0.24, 1] }}
           className="absolute inset-y-0 right-0 w-1/2 border-l-2"
           style={{
             background: isDark
@@ -519,7 +519,7 @@ export function OpeningTransitionOverlay({
         <motion.div
           initial={{ scale: 0.85, opacity: 0 }}
           animate={{ scale: [0.85, 1.03, 1.15], opacity: [0, 1, 0] }}
-          transition={{ duration: 1.75, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 2.6, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-10 flex items-center justify-center"
         >
           <div
@@ -539,7 +539,7 @@ export function OpeningTransitionOverlay({
               <motion.div
                 initial={{ rotateY: 0 }}
                 animate={{ rotateY: -108 }}
-                transition={{ duration: 1.05, delay: 0.2, ease: [0.65, 0, 0.35, 1] }}
+                transition={{ duration: 1.55, delay: 0.35, ease: [0.65, 0, 0.35, 1] }}
                 className="w-1/2 h-full origin-left border-r"
                 style={{
                   backgroundColor: theme.secondaryColor,
@@ -549,7 +549,7 @@ export function OpeningTransitionOverlay({
               <motion.div
                 initial={{ rotateY: 0 }}
                 animate={{ rotateY: 108 }}
-                transition={{ duration: 1.05, delay: 0.2, ease: [0.65, 0, 0.35, 1] }}
+                transition={{ duration: 1.55, delay: 0.35, ease: [0.65, 0, 0.35, 1] }}
                 className="w-1/2 h-full origin-right border-l"
                 style={{
                   backgroundColor: theme.secondaryColor,
@@ -573,7 +573,7 @@ export function OpeningTransitionOverlay({
         <motion.div
           initial={{ x: '0%' }}
           animate={{ x: '-104%' }}
-          transition={{ duration: 1.45, delay: 0.25, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 2.1, delay: 0.55, ease: [0.76, 0, 0.24, 1] }}
           onAnimationComplete={onComplete}
           className="absolute inset-y-0 left-0 w-1/2 border-r-2"
           style={{
@@ -586,7 +586,7 @@ export function OpeningTransitionOverlay({
         <motion.div
           initial={{ x: '0%' }}
           animate={{ x: '104%' }}
-          transition={{ duration: 1.45, delay: 0.25, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 2.1, delay: 0.55, ease: [0.76, 0, 0.24, 1] }}
           className="absolute inset-y-0 right-0 w-1/2 border-l-2"
           style={{
             background: isDark
@@ -600,7 +600,7 @@ export function OpeningTransitionOverlay({
         <motion.div
           initial={{ scale: 0.72, opacity: 0 }}
           animate={{ scale: [0.75, 1.08, 1.25], opacity: [0, 1, 0] }}
-          transition={{ duration: 1.55, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-10 flex items-center justify-center"
         >
           <div
@@ -637,7 +637,7 @@ export function OpeningTransitionOverlay({
       <motion.div
         initial={{ opacity: 0.85, scale: 0.7 }}
         animate={{ opacity: 0, scale: 1.45 }}
-        transition={{ duration: 1.45, ease: 'easeOut' }}
+        transition={{ duration: 2.25, ease: 'easeOut' }}
         className="absolute inset-0"
         style={{
           background: `radial-gradient(circle at 50% 45%, ${theme.primaryColor}45 0%, transparent 65%)`,
@@ -648,7 +648,7 @@ export function OpeningTransitionOverlay({
       <motion.div
         initial={{ x: '0%', scaleX: 1 }}
         animate={{ x: '-96%', scaleX: 0.72 }}
-        transition={{ duration: 1.4, ease: [0.76, 0, 0.24, 1] }}
+        transition={{ duration: 2.2, ease: [0.76, 0, 0.24, 1] }}
         onAnimationComplete={onComplete}
         className="absolute inset-y-0 left-0 w-1/2 origin-left overflow-hidden"
         style={{
@@ -678,7 +678,7 @@ export function OpeningTransitionOverlay({
       <motion.div
         initial={{ x: '0%', scaleX: 1 }}
         animate={{ x: '96%', scaleX: 0.72 }}
-        transition={{ duration: 1.4, ease: [0.76, 0, 0.24, 1] }}
+        transition={{ duration: 2.2, ease: [0.76, 0, 0.24, 1] }}
         className="absolute inset-y-0 right-0 w-1/2 origin-right overflow-hidden"
         style={{
           backgroundImage: realisticPleats,
@@ -705,7 +705,7 @@ export function OpeningTransitionOverlay({
       <motion.div
         initial={{ y: 0, opacity: 1 }}
         animate={{ y: '-105%', opacity: 0 }}
-        transition={{ duration: 1.15, delay: 0.25, ease: [0.65, 0, 0.35, 1] }}
+        transition={{ duration: 1.85, delay: 0.35, ease: [0.65, 0, 0.35, 1] }}
         className="absolute top-0 inset-x-0 h-12 sm:h-16 shadow-xl"
         style={{
           backgroundImage: realisticPleats,
