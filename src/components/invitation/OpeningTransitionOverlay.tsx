@@ -197,6 +197,88 @@ function SacredCrossSvg({
   );
 }
 
+function OrthodoxChurchSvg({
+  primaryColor,
+  secondaryColor,
+}: {
+  primaryColor: string;
+  secondaryColor: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 260 250"
+      className="w-60 sm:w-72 h-auto drop-shadow-2xl"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* Golden aura behind church dome */}
+      <circle cx="130" cy="86" r="72" fill={primaryColor} fillOpacity="0.16" />
+
+      {/* Top Ethiopian Cross finial */}
+      <path d="M130 10V40M118 22H142" stroke={primaryColor} strokeWidth="3.5" strokeLinecap="round" />
+      <circle cx="130" cy="10" r="2.6" fill="#fff3c4" />
+      <circle cx="118" cy="22" r="2.4" fill="#fff3c4" />
+      <circle cx="142" cy="22" r="2.4" fill="#fff3c4" />
+
+      {/* Traditional Ethiopian Orthodox Conical / Octagonal Dome */}
+      <path
+        d="M130 38L52 96H208L130 38Z"
+        fill={secondaryColor}
+        stroke={primaryColor}
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <path d="M130 38L94 96M130 38L166 96M130 38V96" stroke={primaryColor} strokeWidth="1.5" strokeOpacity="0.55" />
+
+      {/* Upper clerestory band */}
+      <rect x="64" y="96" width="132" height="16" fill={primaryColor} fillOpacity="0.22" stroke={primaryColor} strokeWidth="2" />
+
+      {/* Main Church Sanctuary Wall */}
+      <rect
+        x="56"
+        y="112"
+        width="148"
+        height="108"
+        rx="4"
+        fill="#fffaf0"
+        stroke={primaryColor}
+        strokeWidth="2.8"
+      />
+
+      {/* Side Arched Windows */}
+      <path
+        d="M74 166V138C74 131 80 126 87 126C94 126 100 131 100 138V166H74Z"
+        fill="#fde68a"
+        fillOpacity="0.55"
+        stroke={primaryColor}
+        strokeWidth="2"
+      />
+      <path d="M87 132V160M79 144H95" stroke={primaryColor} strokeWidth="1.4" />
+
+      <path
+        d="M160 166V138C160 131 166 126 173 126C180 126 186 131 186 138V166H160Z"
+        fill="#fde68a"
+        fillOpacity="0.55"
+        stroke={primaryColor}
+        strokeWidth="2"
+      />
+      <path d="M173 132V160M165 144H181" stroke={primaryColor} strokeWidth="1.4" />
+
+      {/* Central Sanctuary Archway */}
+      <path
+        d="M108 220V154C108 140 118 130 130 130C142 130 152 140 152 154V220H108Z"
+        fill="#fff3c4"
+        stroke={primaryColor}
+        strokeWidth="2.6"
+      />
+
+      {/* Stone Steps */}
+      <rect x="44" y="220" width="172" height="10" rx="2" fill={primaryColor} fillOpacity="0.35" stroke={primaryColor} strokeWidth="1.8" />
+      <rect x="34" y="230" width="192" height="10" rx="2" fill={primaryColor} fillOpacity="0.5" stroke={primaryColor} strokeWidth="1.8" />
+    </svg>
+  );
+}
+
 export function OpeningTransitionOverlay({
   effect,
   eventType,
@@ -395,6 +477,88 @@ export function OpeningTransitionOverlay({
             />
           </motion.span>
         ))}
+      </div>
+    );
+  }
+
+  if (effect === 'orthodox-church') {
+    return (
+      <div
+        className="pointer-events-none fixed inset-0 z-[60] flex items-center justify-center overflow-hidden"
+        style={{ perspective: '1400px' }}
+        aria-hidden="true"
+      >
+        {/* Parting sanctuary panels */}
+        <motion.div
+          initial={{ x: '0%' }}
+          animate={{ x: '-104%' }}
+          transition={{ duration: 1.5, delay: 0.35, ease: [0.76, 0, 0.24, 1] }}
+          onAnimationComplete={onComplete}
+          className="absolute inset-y-0 left-0 w-1/2 border-r-2"
+          style={{
+            background: isDark
+              ? `linear-gradient(135deg, ${theme.backgroundColor} 0%, ${theme.surfaceColor} 100%)`
+              : `linear-gradient(135deg, #fffdf8 0%, ${theme.backgroundColor} 100%)`,
+            borderColor: theme.primaryColor,
+          }}
+        />
+        <motion.div
+          initial={{ x: '0%' }}
+          animate={{ x: '104%' }}
+          transition={{ duration: 1.5, delay: 0.35, ease: [0.76, 0, 0.24, 1] }}
+          className="absolute inset-y-0 right-0 w-1/2 border-l-2"
+          style={{
+            background: isDark
+              ? `linear-gradient(225deg, ${theme.backgroundColor} 0%, ${theme.surfaceColor} 100%)`
+              : `linear-gradient(225deg, #fffdf8 0%, ${theme.backgroundColor} 100%)`,
+            borderColor: theme.primaryColor,
+          }}
+        />
+
+        {/* Ethiopian Orthodox Church with swinging sanctuary doors */}
+        <motion.div
+          initial={{ scale: 0.85, opacity: 0 }}
+          animate={{ scale: [0.85, 1.03, 1.15], opacity: [0, 1, 0] }}
+          transition={{ duration: 1.75, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 flex items-center justify-center"
+        >
+          <div
+            className="absolute h-72 w-72 rounded-full blur-2xl"
+            style={{ background: `radial-gradient(circle, ${theme.primaryColor}55 0%, transparent 70%)` }}
+          />
+          <div className="relative">
+            <OrthodoxChurchSvg
+              primaryColor={theme.primaryColor}
+              secondaryColor={theme.secondaryColor}
+            />
+            {/* Animated swinging sanctuary doors positioned over the church archway */}
+            <div
+              className="absolute left-1/2 -translate-x-1/2 bottom-[13%] w-[16%] h-[34%] flex overflow-hidden rounded-t-full"
+              style={{ perspective: '600px' }}
+            >
+              <motion.div
+                initial={{ rotateY: 0 }}
+                animate={{ rotateY: -108 }}
+                transition={{ duration: 1.05, delay: 0.2, ease: [0.65, 0, 0.35, 1] }}
+                className="w-1/2 h-full origin-left border-r"
+                style={{
+                  backgroundColor: theme.secondaryColor,
+                  borderColor: theme.primaryColor,
+                }}
+              />
+              <motion.div
+                initial={{ rotateY: 0 }}
+                animate={{ rotateY: 108 }}
+                transition={{ duration: 1.05, delay: 0.2, ease: [0.65, 0, 0.35, 1] }}
+                className="w-1/2 h-full origin-right border-l"
+                style={{
+                  backgroundColor: theme.secondaryColor,
+                  borderColor: theme.primaryColor,
+                }}
+              />
+            </div>
+          </div>
+        </motion.div>
       </div>
     );
   }

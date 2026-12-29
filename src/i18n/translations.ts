@@ -1261,6 +1261,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           name: 'የተቀደሰ መስቀል እና ብርሃን',
           desc: 'ወርቃማ የክርስትና መስቀልና የወይራ በረከት እያበራ ጥሪውን ይገልጣል',
         },
+        'orthodox-church': {
+          name: 'የኢትዮጵያ ኦርቶዶክስ ቤተክርስቲያን',
+          desc: 'በመስቀል የተዋበች ቤተክርስቲያን በሮቿ በብርሃን ተከፍተው ጥሪውን ይገልጣሉ',
+        },
       },
       settingsSectionTitle: 'URL Slug፣ አገልግሎቶች እና SEO',
       settingsSectionDesc: 'ልዩ ህዝባዊ አድራሻውን፣ የሚታዩ ክፍሎችን፣ የጊዜ ገደብ እና የSEO መረጃዎችን ያቀናብሩ።',
@@ -2049,6 +2053,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         'sacred-cross': {
           name: 'Sacred Cross & Blessing',
           desc: 'Radiant Christian cross and olive leaves unveil the Christening invite',
+        },
+        'orthodox-church': {
+          name: 'Orthodox Church Sanctuary',
+          desc: 'Ethiopian Orthodox church doors swing open in golden sanctuary light',
         },
       },
       settingsSectionTitle: 'URL Slug, Features & SEO Settings',
