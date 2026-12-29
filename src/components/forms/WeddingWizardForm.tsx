@@ -16,6 +16,7 @@ import {
   Save,
   Send,
   Settings,
+  Sparkles,
   X,
 } from 'lucide-react';
 import { weddingFormSchema, type WeddingFormValues } from '@/schemas/weddingSchema';
@@ -83,7 +84,12 @@ export function WeddingWizardForm({
   const defaultValues: WeddingFormValues = useMemo(() => {
     if (initialData) {
       const w = initialData.wedding;
-      const eventType: EventType = w.event_type === 'birthday' ? 'birthday' : 'wedding';
+      const eventType: EventType =
+        w.event_type === 'birthday'
+          ? 'birthday'
+          : w.event_type === 'christening'
+            ? 'christening'
+            : 'wedding';
       const fallbackTemplate = getDefaultTemplateForEventType(eventType);
       const preset = THEME_PRESETS[w.template_key] ?? THEME_PRESETS[fallbackTemplate];
       return {
@@ -212,6 +218,7 @@ export function WeddingWizardForm({
 
   const currentValues = form.watch();
   const isBirthday = currentValues.event_type === 'birthday';
+  const isChristening = currentValues.event_type === 'christening';
 
   const handleEventTypeChange = (nextType: EventType) => {
     if (nextType === currentValues.event_type) return;
@@ -234,6 +241,17 @@ export function WeddingWizardForm({
           'በዚህ ልዩ የልደት በዓል ቀን አብረውን ሆነው ደስታችንን እንዲጋሩ በአክብሮት ጋብዘንዎታል።'
         );
         form.setValue('closing_message', 'በዚህ አስደሳች ቀን አብረን ለማክበር በጉጉት እንጠብቅዎታለን።');
+      } else if (nextType === 'christening') {
+        form.setValue('wedding_title', 'የክርስትና ጥሪ');
+        form.setValue(
+          'intro_message',
+          'የልጃችንን የክርስትና በዓል እና የመንፈሳዊ አባት ምደባ ስነ-ስርዓት ከቤተሰቦቻችን ጋር አብረውን እንዲያከብሩ በደስታ ጋብዘንዎታል።'
+        );
+        form.setValue(
+          'invitation_message',
+          'በዚህ የተቀደሰ የክርስትና ቀን መገኘትዎና ጸሎትዎ ለልጃችን እና ለቤተሰባችን ታላቅ በረከት እና ደስታ ነው።'
+        );
+        form.setValue('closing_message', 'በዚህ የተባረከ የክርስትና ቀን አብረን ለማክበር በጉጉት እንጠብቅዎታለን።');
       } else {
         form.setValue('wedding_title', 'የሰርግ ጥሪ');
         form.setValue(
@@ -408,12 +426,12 @@ export function WeddingWizardForm({
               {t.wizard.eventTypeLabel}
             </p>
           </div>
-          <div className="inline-flex rounded-xl border border-stone-200 bg-stone-50 p-1">
+          <div className="inline-flex flex-wrap rounded-xl border border-stone-200 bg-stone-50 p-1 gap-1">
             <button
               type="button"
               onClick={() => handleEventTypeChange('wedding')}
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
-                !isBirthday
+              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                !isBirthday && !isChristening
                   ? 'bg-amber-700 text-white shadow-xs'
                   : 'text-stone-600 hover:text-stone-900'
               }`}
@@ -424,7 +442,7 @@ export function WeddingWizardForm({
             <button
               type="button"
               onClick={() => handleEventTypeChange('birthday')}
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
                 isBirthday
                   ? 'bg-amber-700 text-white shadow-xs'
                   : 'text-stone-600 hover:text-stone-900'
@@ -432,6 +450,18 @@ export function WeddingWizardForm({
             >
               <PartyPopper className="h-3.5 w-3.5" />
               <span>{t.wizard.eventTypeBirthday}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleEventTypeChange('christening')}
+              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                isChristening
+                  ? 'bg-amber-700 text-white shadow-xs'
+                  : 'text-stone-600 hover:text-stone-900'
+              }`}
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>{t.wizard.eventTypeChristening}</span>
             </button>
           </div>
         </div>
@@ -458,7 +488,9 @@ export function WeddingWizardForm({
                   {index + 1}.{' '}
                   {index === 0 && isBirthday
                     ? t.wizard.birthdaySectionTitle
-                    : step.label}
+                    : index === 0 && isChristening
+                      ? t.wizard.christeningSectionTitle
+                      : step.label}
                 </span>
               </button>
             );

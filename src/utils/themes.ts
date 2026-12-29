@@ -340,6 +340,69 @@ export const THEME_PRESETS: Record<TemplateKey, ThemePresetDefinition> = {
       backgroundEffect: 'golden-butterflies',
     },
   },
+  'christening-habesha': {
+    key: 'christening-habesha',
+    category: 'christening',
+    name: 'Habesha Cross & Gold',
+    tagline: 'Sacred ivory, ceremonial crimson & burnished gold',
+    description:
+      'Ethiopian Shemma ivory, ceremonial crimson, and burnished gold crafted for Christening (ክርስትና) & spiritual father celebrations.',
+    previewGradient: 'linear-gradient(135deg, #fcfaf4 0%, #f1dfb8 65%, #e8c793 100%)',
+    defaults: {
+      primaryColor: '#b5892e',
+      secondaryColor: '#8c2d2d',
+      backgroundColor: '#fcfaf4',
+      surfaceColor: '#ffffff',
+      textColor: '#261b12',
+      fontCombination: 'ethiopian-royal',
+      buttonStyle: 'pill-gold',
+      decorativeElements: 'habesha-tilet',
+      backgroundEffect: 'champagne-shimmer',
+      openingEffect: 'curtain-reveal',
+    },
+  },
+  'christening-heavenly': {
+    key: 'christening-heavenly',
+    category: 'christening',
+    name: 'Heavenly Sky & Pearl',
+    tagline: 'Celestial blue, pearl white & antique gold',
+    description:
+      'Soft sky-ivory backdrop, celestial sapphire accents, and aurora light for blessed baby Christening invitations.',
+    previewGradient: 'linear-gradient(135deg, #f5f9ff 0%, #dbeafe 60%, #fef3c7 100%)',
+    defaults: {
+      primaryColor: '#3b6ea5',
+      secondaryColor: '#c4a35a',
+      backgroundColor: '#f5f9ff',
+      surfaceColor: '#ffffff',
+      textColor: '#172536',
+      fontCombination: 'royal-serif',
+      buttonStyle: 'soft-rounded',
+      decorativeElements: 'celestial-gold',
+      backgroundEffect: 'aurora-glow',
+      openingEffect: 'floral-gate',
+    },
+  },
+  'christening-blessing': {
+    key: 'christening-blessing',
+    category: 'christening',
+    name: 'Sacred Olive & Linen',
+    tagline: 'Blessed olive sage, warm linen & golden butterflies',
+    description:
+      'Warm natural linen and olive-wreath flourishes paired with fluttering golden butterflies for daytime Christening gatherings.',
+    previewGradient: 'linear-gradient(135deg, #f9f7f2 0%, #dce7de 65%, #f4e6cc 100%)',
+    defaults: {
+      primaryColor: '#4a6b53',
+      secondaryColor: '#b8893a',
+      backgroundColor: '#f9f7f2',
+      surfaceColor: '#ffffff',
+      textColor: '#1f2b22',
+      fontCombination: 'atelier-script',
+      buttonStyle: 'soft-rounded',
+      decorativeElements: 'olive-wreath',
+      backgroundEffect: 'golden-butterflies',
+      openingEffect: 'butterfly-swarm',
+    },
+  },
 };
 
 export function getTemplatesForEventType(eventType: EventType): ThemePresetDefinition[] {
@@ -347,7 +410,9 @@ export function getTemplatesForEventType(eventType: EventType): ThemePresetDefin
 }
 
 export function getDefaultTemplateForEventType(eventType: EventType): TemplateKey {
-  return eventType === 'birthday' ? 'birthday-confetti' : 'classic-royal';
+  if (eventType === 'birthday') return 'birthday-confetti';
+  if (eventType === 'christening') return 'christening-habesha';
+  return 'classic-royal';
 }
 
 export const FONT_COMBINATIONS: Record<

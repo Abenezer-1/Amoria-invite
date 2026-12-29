@@ -26,6 +26,7 @@ export function DateTimeSection({ form }: Props) {
 
   const eventType = watch('event_type');
   const isBirthday = eventType === 'birthday';
+  const isChristening = eventType === 'christening';
   const weddingDate = watch('wedding_date');
   const weddingStartTime = watch('wedding_start_time');
   const receptionTime = watch('reception_time');
@@ -37,17 +38,29 @@ export function DateTimeSection({ form }: Props) {
     <div className="space-y-6">
       <div>
         <h3 className="text-lg font-semibold text-stone-900">
-          {isBirthday ? t.wizard.birthdayDateTimeTitle : t.wizard.dateTimeSectionTitle}
+          {isBirthday
+            ? t.wizard.birthdayDateTimeTitle
+            : isChristening
+              ? t.wizard.christeningDateTimeTitle
+              : t.wizard.dateTimeSectionTitle}
         </h3>
         <p className="text-sm text-stone-500">
-          {isBirthday ? t.wizard.birthdayDateTimeDesc : t.wizard.dateTimeSectionDesc}
+          {isBirthday
+            ? t.wizard.birthdayDateTimeDesc
+            : isChristening
+              ? t.wizard.christeningDateTimeDesc
+              : t.wizard.dateTimeSectionDesc}
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
           <label className={labelCls}>
-            {isBirthday ? t.wizard.birthdayDate : t.wizard.weddingDate}
+            {isBirthday
+              ? t.wizard.birthdayDate
+              : isChristening
+                ? t.wizard.christeningDate
+                : t.wizard.weddingDate}
           </label>
           <input type="date" {...register('wedding_date')} className={inputCls} />
           {errors.wedding_date && (
@@ -57,7 +70,11 @@ export function DateTimeSection({ form }: Props) {
 
         <div>
           <label className={labelCls}>
-            {isBirthday ? t.wizard.partyStartTime : t.wizard.ceremonyStartTime}
+            {isBirthday
+              ? t.wizard.partyStartTime
+              : isChristening
+                ? t.wizard.christeningStartTime
+                : t.wizard.ceremonyStartTime}
           </label>
           <input type="time" {...register('wedding_start_time')} className={inputCls} />
           {weddingStartTime && (
@@ -75,7 +92,11 @@ export function DateTimeSection({ form }: Props) {
 
         <div>
           <label className={labelCls}>
-            {isBirthday ? t.wizard.partyReceptionTime : t.wizard.receptionTime}
+            {isBirthday
+              ? t.wizard.partyReceptionTime
+              : isChristening
+                ? t.wizard.christeningReceptionTime
+                : t.wizard.receptionTime}
           </label>
           <input type="time" {...register('reception_time')} className={inputCls} />
           {receptionTime && (
@@ -120,10 +141,18 @@ export function DateTimeSection({ form }: Props) {
       <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4 flex items-center justify-between gap-4">
         <div>
           <p className="text-sm font-semibold text-stone-900">
-            {isBirthday ? t.wizard.enableBirthdayCountdown : t.wizard.enableCountdown}
+            {isBirthday
+              ? t.wizard.enableBirthdayCountdown
+              : isChristening
+                ? t.wizard.enableChristeningCountdown
+                : t.wizard.enableCountdown}
           </p>
           <p className="text-xs text-stone-500">
-            {isBirthday ? t.wizard.enableBirthdayCountdownDesc : t.wizard.enableCountdownDesc}
+            {isBirthday
+              ? t.wizard.enableBirthdayCountdownDesc
+              : isChristening
+                ? t.wizard.enableChristeningCountdownDesc
+                : t.wizard.enableCountdownDesc}
           </p>
         </div>
         <label className="relative inline-flex items-center cursor-pointer">

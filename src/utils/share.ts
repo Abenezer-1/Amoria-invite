@@ -45,6 +45,22 @@ export function buildHostDashboardShareMessage(
     );
   }
 
+  if (eventType === 'christening') {
+    if (locale === 'am') {
+      return (
+        `ለ${groomName} የክርስትና በዓል ጥሪ የተዘጋጁት ሁለት ሊንኮች እነሆ፡\n\n` +
+        `1. ለእንግዶች የሚላክ የክርስትና ጥሪ ካርድ ሊንክ:\n${invitationUrl}\n\n` +
+        `2. የእንግዶችን መልስ (RSVP) እና የተገኚዎችን ብዛት የሚከታተሉበት የግል ዳሽቦርድ ሊንክ (ከእርስዎ ጋር ብቻ ያቆዩት):\n${dashboardUrl}`
+      );
+    }
+
+    return (
+      `Here are the two links for ${groomName}'s Christening (Christina) invitation:\n\n` +
+      `1. Public Guest Invitation Link (share with your guests):\n${invitationUrl}\n\n` +
+      `2. Private Host Hospitality Dashboard (keep this for yourself to track RSVPs & guest headcount):\n${dashboardUrl}`
+    );
+  }
+
   if (locale === 'am') {
     return (
       `ለ${groomName} እና ${brideName} የሰርግ ጥሪ የተዘጋጁት ሁለት ሊንኮች እነሆ፡\n\n` +
@@ -97,6 +113,21 @@ export function buildWhatsAppShareMessage(
     return (
       `You're warmly invited to celebrate ${groomName}'s birthday!\n\n` +
       `We would love to have you with us for this special celebration.\n\n` +
+      `View your invitation here:\n${invitationUrl}`
+    );
+  }
+
+  if (eventType === 'christening') {
+    if (locale === 'am') {
+      return (
+        `የ${groomName}ን የክርስትና በዓል አብረውን እንዲያከብሩ በደስታ ተጋብዘዋል!\n\n` +
+        `በዚህ የተባረከ ቀን ከእኛ ጋር እንዲሆኑልን ከልብ እንፈልጋለን።\n\n` +
+        `የጥሪ ካርድዎን እዚህ ይመልከቱ:\n${invitationUrl}`
+      );
+    }
+    return (
+      `You're warmly invited to celebrate ${groomName}'s Christening (Christina)!\n\n` +
+      `We would love to have you with us for this blessed celebration.\n\n` +
       `View your invitation here:\n${invitationUrl}`
     );
   }

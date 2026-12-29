@@ -123,6 +123,16 @@ export interface TranslationDictionary {
     birthdayRsvpIntro: (name: string) => string;
     birthdayWillYouAttend: string;
     birthdayWishesLabel: string;
+    christeningInvitationTitle: string;
+    christeningBaby: string;
+    christeningGodfatherLabel: string;
+    christeningStory: string;
+    christeningCountingDown: string;
+    christeningArrivedDesc: (name: string) => string;
+    christeningSchedule: string;
+    christeningRsvpIntro: (name: string) => string;
+    christeningWillYouAttend: string;
+    christeningWishesLabel: string;
     saveTheDate: string;
     countingDown: string;
     celebrationArrived: string;
@@ -273,6 +283,7 @@ export interface TranslationDictionary {
     eventTypeAll: string;
     eventTypeWedding: string;
     eventTypeBirthday: string;
+    eventTypeChristening: string;
   };
   hostDashboard: {
     badge: string;
@@ -293,7 +304,7 @@ export interface TranslationDictionary {
       expected: number,
       attending: number,
       total: number,
-      eventType?: 'wedding' | 'birthday'
+      eventType?: 'wedding' | 'birthday' | 'christening'
     ) => string;
     filterAll: string;
     filterAttending: string;
@@ -366,6 +377,7 @@ export interface TranslationDictionary {
     eventTypeLabel: string;
     eventTypeWedding: string;
     eventTypeBirthday: string;
+    eventTypeChristening: string;
     groomNameEn: string;
     groomNameAm: string;
     brideNameEn: string;
@@ -398,6 +410,28 @@ export interface TranslationDictionary {
     birthdayLocationsDesc: string;
     birthdayPhotosTitle: string;
     birthdayPhotosDesc: string;
+    christeningSectionTitle: string;
+    christeningSectionDesc: string;
+    babyNameEn: string;
+    babyNameAm: string;
+    godfatherNameEn: string;
+    godfatherNameAm: string;
+    babyDesc: string;
+    godfatherDesc: string;
+    christeningTitle: string;
+    parentsNames: string;
+    christeningStory: string;
+    christeningDateTimeTitle: string;
+    christeningDateTimeDesc: string;
+    christeningDate: string;
+    christeningStartTime: string;
+    christeningReceptionTime: string;
+    enableChristeningCountdown: string;
+    enableChristeningCountdownDesc: string;
+    christeningLocationsTitle: string;
+    christeningLocationsDesc: string;
+    christeningPhotosTitle: string;
+    christeningPhotosDesc: string;
     quoteText: string;
     quoteAuthor: string;
     closingMessage: string;
@@ -629,6 +663,21 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           tagline: 'ደማቅ ሮዝ፣ ወርቃማ ቀለም እና የሚበሩ ቢራቢሮዎች',
           description: 'በደማቅ ሮዝ እና በወርቃማ ብልጭታ የተሞላ ውብ የልደት በዓል ጥሪ።',
         },
+        'christening-habesha': {
+          name: 'የሀበሻ መስቀል እና ወርቅ',
+          tagline: 'ነጭ ሸማ፣ ቀይ ባህላዊ ቀለም እና ወርቃማ ብልጭታ',
+          description: 'ለክርስትና እና ለመንፈሳዊ አባት ምደባ ክብረ በዓል በባህላዊ ጥለትና በወርቃማ ቀለም የተዘጋጀ።',
+        },
+        'christening-heavenly': {
+          name: 'ሰማያዊ እና የዕንቁ ብርሃን',
+          tagline: 'ሰማያዊ ውበት፣ ነጭ ዕንቁ እና ወርቃማ ብርሃን',
+          description: 'ለህጻናት የክርስትና ጥሪ በሰማያዊና በወርቃማ ቀለም የተዋበ ሰላማዊ ንድፍ።',
+        },
+        'christening-blessing': {
+          name: 'የወይራ በረከት እና ሊነን',
+          tagline: 'ለስላሳ ሊነን፣ የወይራ አረንጓዴ እና ወርቃማ ቢራቢሮዎች',
+          description: 'ለቀን የክርስትና ግብዣዎች በተፈጥሯዊ የሊነንና የወይራ አረንጓዴ ቀለሞች የተዘጋጀ።',
+        },
       },
       features: [
         {
@@ -735,6 +784,18 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         `እባክዎ በ${name} የልደት በዓል መገኘት መቻልዎን ያሳውቁን።`,
       birthdayWillYouAttend: 'በልደቱ በዓል ላይ ይገኛሉ? *',
       birthdayWishesLabel: 'የልደት መልካም ምኞት ወይም ማስታወሻ (አማራጭ)',
+      christeningInvitationTitle: 'የክርስትና በዓል ጥሪ',
+      christeningBaby: 'የተጠማቂው ህጻን',
+      christeningGodfatherLabel: 'የክርስትና አባት',
+      christeningStory: 'የክርስትና መልዕክት / በረከት',
+      christeningCountingDown: 'እስከ ክርስትናው ቀን ድረስ',
+      christeningArrivedDesc: (name) =>
+        `የ${name} የክርስትና በዓል ተጀምሯል። በዚህ የተባረከ ቀን አብረውን ስለሆኑ እናመሰግናለን።`,
+      christeningSchedule: 'የክርስትና መርሐ ግብር',
+      christeningRsvpIntro: (name) =>
+        `እባክዎ በ${name} የክርስትና በዓል ላይ መገኘት መቻልዎን ያሳውቁን።`,
+      christeningWillYouAttend: 'በክርስትናው በዓል ላይ ይገኛሉ? *',
+      christeningWishesLabel: 'የበረከት መልዕክት ወይም ማስታወሻ (አማራጭ)',
       saveTheDate: 'ቀኑን ይያዙ',
       countingDown: 'እስከ ታላቁ ቀን ድረስ',
       celebrationArrived: 'የደስታው ቀን ደርሷል!',
@@ -896,6 +957,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       eventTypeAll: 'ሁሉም ዝግጅቶች',
       eventTypeWedding: 'ሰርግ',
       eventTypeBirthday: 'ልደት',
+      eventTypeChristening: 'ክርስትና',
     },
     hostDashboard: {
       badge: 'የጋባዥ የግል ዳሽቦርድ',
@@ -915,7 +977,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       hospitalitySummary: (expected, attending, total, eventType) =>
         eventType === 'birthday'
           ? `እስካሁን ከተመዘገቡ ${total} መልሶች ውስጥ ${attending} ምላሽ ሰጪዎች (${expected} ጠቅላላ እንግዶች) በልደቱ ላይ እንደሚገኙ አረጋግጠዋል።`
-          : `እስካሁን ከተመዘገቡ ${total} መልሶች ውስጥ ${attending} ምላሽ ሰጪዎች (${expected} ጠቅላላ እንግዶች) በሰርጉ ላይ እንደሚገኙ አረጋግጠዋል።`,
+          : eventType === 'christening'
+            ? `እስካሁን ከተመዘገቡ ${total} መልሶች ውስጥ ${attending} ምላሽ ሰጪዎች (${expected} ጠቅላላ እንግዶች) በክርስትናው ላይ እንደሚገኙ አረጋግጠዋል።`
+            : `እስካሁን ከተመዘገቡ ${total} መልሶች ውስጥ ${attending} ምላሽ ሰጪዎች (${expected} ጠቅላላ እንግዶች) በሰርጉ ላይ እንደሚገኙ አረጋግጠዋል።`,
       filterAll: 'ሁሉም',
       filterAttending: 'የሚገኙ',
       filterNotAttending: 'የማይገኙ',
@@ -988,6 +1052,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       eventTypeLabel: 'የዝግጅቱ ዓይነት',
       eventTypeWedding: 'የሰርግ ጥሪ',
       eventTypeBirthday: 'የልደት ጥሪ',
+      eventTypeChristening: 'የክርስትና ጥሪ',
       groomNameEn: 'የሙሽራው ሙሉ ስም (እንግሊዝኛ) *',
       groomNameAm: 'የሙሽራው ሙሉ ስም (አማርኛ) *',
       brideNameEn: 'የሙሽሪት ሙሉ ስም (እንግሊዝኛ) *',
@@ -1020,6 +1085,28 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       birthdayLocationsDesc: 'የልደት በዓሉ የሚከበርበትን ቦታ ከGoogle Maps አቅጣጫ ጋር ያክሉ።',
       birthdayPhotosTitle: 'የልደቱ ባለቤት እና የማዕከል ፎቶዎች',
       birthdayPhotosDesc: 'የሽፋን፣ የባለቤቱ እና የማዕከል ፎቶዎችን ይጫኑ።',
+      christeningSectionTitle: 'የክርስትና (Christina) መረጃ',
+      christeningSectionDesc: 'የህጻኑን/ኗን ስም፣ የክርስትና አባት ስም (አማራጭ) እና የጥሪ መልዕክቶችን ያስገቡ።',
+      babyNameEn: 'የህጻኑ / የህጻኗ ስም (እንግሊዝኛ) *',
+      babyNameAm: 'የህጻኑ / የህጻኗ ስም (አማርኛ) *',
+      godfatherNameEn: 'የክርስትና አባት / እናት ስም (እንግሊዝኛ - አማራጭ)',
+      godfatherNameAm: 'የክርስትና አባት / እናት ስም (አማርኛ - አማራጭ)',
+      babyDesc: 'ስለ ህጻኑ / ህጻኗ አጭር መግለጫ (አማራጭ)',
+      godfatherDesc: 'ስለ ክርስትና አባቱ / እናቷ አጭር መግለጫ (አማራጭ)',
+      christeningTitle: 'የክርስትና ጥሪ ርዕስ *',
+      parentsNames: 'የወላጆች / የቤተሰብ ስሞች (አማራጭ)',
+      christeningStory: 'የክርስትና ታሪክ / የምስጋና መልዕክት (አማራጭ)',
+      christeningDateTimeTitle: 'የክርስትና ቀን እና ሰዓት',
+      christeningDateTimeDesc: 'የጥምቀት ሥነ ሥርዓቱን እና የግብዣውን ቀንና ሰዓት ያቀናብሩ።',
+      christeningDate: 'የክርስትና ቀን *',
+      christeningStartTime: 'የቤተክርስቲያን / የጥምቀት ሰዓት *',
+      christeningReceptionTime: 'የምሳ / የግብዣ ሰዓት (አማራጭ)',
+      enableChristeningCountdown: 'የቀጥታ የክርስትና መቁጠሪያን አንቃ',
+      enableChristeningCountdownDesc: 'እስከ ክርስትናው ቀን ድረስ የቀሩ ወራትን፣ ቀናትን፣ ሰዓታትን እና ደቂቃዎችን ያሳያል።',
+      christeningLocationsTitle: 'የቤተክርስቲያን እና የግብዣ ቦታዎች',
+      christeningLocationsDesc: 'ቤተክርስቲያኑን እና የግብዣ ቦታውን ከGoogle Maps አቅጣጫ ጋር ያክሉ።',
+      christeningPhotosTitle: 'የህጻኑ / የህጻኗ እና የማዕከል ፎቶዎች',
+      christeningPhotosDesc: 'የሽፋን፣ የህጻኑ እና የማዕከል ፎቶዎችን ይጫኑ።',
       quoteText: 'የመጽሐፍ ቅዱስ ጥቅስ ወይም አባባል (አማራጭ)',
       quoteAuthor: 'የጥቅሱ ምንጭ / ደራሲ',
       closingMessage: 'የመዝጊያ መልዕክት',
@@ -1335,6 +1422,24 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
           description:
             'Radiant rose-petal pink and warm champagne gold designed for elegant, joyful birthday celebrations.',
         },
+        'christening-habesha': {
+          name: 'Habesha Cross & Gold',
+          tagline: 'Sacred ivory, ceremonial crimson & burnished gold',
+          description:
+            'Ethiopian Shemma ivory, ceremonial crimson, and burnished gold crafted for Christening (ክርስትና) & spiritual father celebrations.',
+        },
+        'christening-heavenly': {
+          name: 'Heavenly Sky & Pearl',
+          tagline: 'Celestial blue, pearl white & antique gold',
+          description:
+            'Soft sky-ivory backdrop, celestial sapphire accents, and aurora light for blessed baby Christening invitations.',
+        },
+        'christening-blessing': {
+          name: 'Sacred Olive & Linen',
+          tagline: 'Blessed olive sage, warm linen & golden butterflies',
+          description:
+            'Warm natural linen and olive-wreath flourishes paired with fluttering golden butterflies for daytime Christening gatherings.',
+        },
       },
       features: [
         {
@@ -1443,6 +1548,18 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         `Please let us know if you can join ${name}'s birthday celebration.`,
       birthdayWillYouAttend: 'Will you join the celebration? *',
       birthdayWishesLabel: 'Birthday Wishes or Note (Optional)',
+      christeningInvitationTitle: 'Christening Invitation',
+      christeningBaby: 'Baptized Child',
+      christeningGodfatherLabel: 'Spiritual Father / Godfather',
+      christeningStory: 'Blessing & Story',
+      christeningCountingDown: 'Counting Down to the Christening',
+      christeningArrivedDesc: (name) =>
+        `${name}'s Christening celebration has begun! Thank you for joining this blessed day.`,
+      christeningSchedule: 'Christening Schedule',
+      christeningRsvpIntro: (name) =>
+        `Please let us know if you can join ${name}'s Christening celebration.`,
+      christeningWillYouAttend: 'Will you join the Christening? *',
+      christeningWishesLabel: 'Blessings or Note (Optional)',
       saveTheDate: 'Save The Date',
       countingDown: 'Counting Down to Forever',
       celebrationArrived: 'The Celebration Has Arrived!',
@@ -1607,6 +1724,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       eventTypeAll: 'All Events',
       eventTypeWedding: 'Wedding',
       eventTypeBirthday: 'Birthday',
+      eventTypeChristening: 'Christening',
     },
     hostDashboard: {
       badge: 'Private Inviter Dashboard',
@@ -1699,6 +1817,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       eventTypeLabel: 'Event Type',
       eventTypeWedding: 'Wedding Invitation',
       eventTypeBirthday: 'Birthday Invitation',
+      eventTypeChristening: 'Christening (Christina)',
       groomNameEn: "Groom's Full Name (English) *",
       groomNameAm: "Groom's Full Name (Amharic) *",
       brideNameEn: "Bride's Full Name (English) *",
@@ -1736,6 +1855,33 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       birthdayPhotosTitle: 'Celebrant & Party Photos',
       birthdayPhotosDesc:
         'Upload cover, celebrant portrait, and gallery photos. Images are automatically optimized.',
+      christeningSectionTitle: 'Christening (Christina) Information',
+      christeningSectionDesc:
+        "Enter the baby's name, spiritual father / godparent name (optional), and blessing messages.",
+      babyNameEn: "Baby's Full Name (English) *",
+      babyNameAm: "Baby's Full Name (Amharic) *",
+      godfatherNameEn: "Spiritual Father / Godfather Name (English, Optional)",
+      godfatherNameAm: "Spiritual Father / Godfather Name (Amharic, Optional)",
+      babyDesc: "About the Baby (Optional)",
+      godfatherDesc: "About the Spiritual Father (Optional)",
+      christeningTitle: 'Christening Title *',
+      parentsNames: 'Parents / Family Names (Optional)',
+      christeningStory: 'Christening Blessing or Story (Optional)',
+      christeningDateTimeTitle: 'Christening Date & Time',
+      christeningDateTimeDesc:
+        'Configure church baptism timing, reception, timezone, and live countdown behavior.',
+      christeningDate: 'Christening Date *',
+      christeningStartTime: 'Church Ceremony Time *',
+      christeningReceptionTime: 'Feast / Reception Time (Optional)',
+      enableChristeningCountdown: 'Enable Live Christening Countdown',
+      enableChristeningCountdownDesc:
+        'Displays Months, Days, Hours, Minutes, and Seconds until the Christening.',
+      christeningLocationsTitle: 'Church & Reception Venues',
+      christeningLocationsDesc:
+        'Add church and reception venues with Google Maps directions.',
+      christeningPhotosTitle: 'Baby & Celebration Photos',
+      christeningPhotosDesc:
+        'Upload cover, baby portrait, and gallery photos. Images are automatically optimized.',
       quoteText: 'Bible Verse or Inspirational Quote (Optional)',
       quoteAuthor: 'Quote Source / Author',
       closingMessage: 'Custom Closing Message',

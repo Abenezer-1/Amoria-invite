@@ -49,14 +49,16 @@ export function OpeningEnvelopeScreen({
   const formattedDate = formatWeddingDate(weddingDate, dateFormat, timezone, locale);
 
   const isBirthday = eventType === 'birthday';
-  const initials = isBirthday
-    ? celebrantAge && celebrantAge > 0
-      ? String(celebrantAge)
-      : groomName.trim().charAt(0).toUpperCase()
-    : `${groomName.trim().charAt(0).toUpperCase()} & ${brideName
-        .trim()
-        .charAt(0)
-        .toUpperCase()}`;
+  const isChristening = eventType === 'christening';
+  const initials =
+    isBirthday || isChristening
+      ? isBirthday && celebrantAge && celebrantAge > 0
+        ? String(celebrantAge)
+        : groomName.trim().charAt(0).toUpperCase()
+      : `${groomName.trim().charAt(0).toUpperCase()} & ${brideName
+          .trim()
+          .charAt(0)
+          .toUpperCase()}`;
 
   return (
     <motion.div
@@ -178,7 +180,7 @@ export function OpeningEnvelopeScreen({
         <h1
           className={`${fonts.displayClass} mt-4 text-3xl sm:text-5xl font-semibold leading-tight tracking-tight`}
         >
-          {isBirthday ? (
+          {isBirthday || isChristening ? (
             groomName
           ) : (
             <>
@@ -193,6 +195,15 @@ export function OpeningEnvelopeScreen({
             </>
           )}
         </h1>
+
+        {isChristening && brideName && (
+          <p
+            className="mt-2 text-xs uppercase tracking-[0.18em] font-semibold"
+            style={{ color: theme.primaryColor }}
+          >
+            {t.invitation.christeningGodfatherLabel}: {brideName}
+          </p>
+        )}
 
         {isBirthday && celebrantAge && celebrantAge > 0 && (
           <p

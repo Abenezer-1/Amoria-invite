@@ -37,6 +37,7 @@ export function RsvpSection({
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const isBirthday = eventType === 'birthday';
+  const isChristening = eventType === 'christening';
   const fonts = FONT_COMBINATIONS[theme.fontCombination];
   const dark = isDarkTheme(theme, templateKey);
 
@@ -105,7 +106,9 @@ export function RsvpSection({
           <p className={`${fonts.bodyClass} text-sm sm:text-base opacity-80 max-w-md mx-auto`}>
             {isBirthday
               ? t.invitation.birthdayRsvpIntro(groomName)
-              : t.invitation.rsvpIntro(groomName, brideName)}
+              : isChristening
+                ? t.invitation.christeningRsvpIntro(groomName)
+                : t.invitation.rsvpIntro(groomName, brideName)}
           </p>
         </div>
 
@@ -175,7 +178,9 @@ export function RsvpSection({
                 <label className="block text-xs uppercase tracking-[0.14em] font-semibold opacity-80 mb-2">
                   {isBirthday
                     ? t.invitation.birthdayWillYouAttend
-                    : t.invitation.willYouAttend}
+                    : isChristening
+                      ? t.invitation.christeningWillYouAttend
+                      : t.invitation.willYouAttend}
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <label
@@ -264,7 +269,11 @@ export function RsvpSection({
 
               <div>
                 <label className="block text-xs uppercase tracking-[0.14em] font-semibold opacity-80 mb-2">
-                  {isBirthday ? t.invitation.birthdayWishesLabel : t.invitation.wishesLabel}
+                  {isBirthday
+                    ? t.invitation.birthdayWishesLabel
+                    : isChristening
+                      ? t.invitation.christeningWishesLabel
+                      : t.invitation.wishesLabel}
                 </label>
                 <textarea
                   rows={3}

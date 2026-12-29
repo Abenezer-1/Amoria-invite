@@ -1,4 +1,4 @@
-export type EventType = 'wedding' | 'birthday';
+export type EventType = 'wedding' | 'birthday' | 'christening';
 
 export type WeddingStatus = 'draft' | 'published' | 'archived';
 
@@ -18,7 +18,10 @@ export type TemplateKey =
   | 'birthday-midnight'
   | 'birthday-garden'
   | 'birthday-gatsby'
-  | 'birthday-royal-rose';
+  | 'birthday-royal-rose'
+  | 'christening-habesha'
+  | 'christening-heavenly'
+  | 'christening-blessing';
 
 export type FontCombination =
   | 'royal-serif'

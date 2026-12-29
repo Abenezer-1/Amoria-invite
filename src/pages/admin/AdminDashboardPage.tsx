@@ -114,7 +114,12 @@ export function AdminDashboardPage() {
     const q = searchQuery.trim().toLowerCase();
     const list = weddings.filter((w) => {
       if (statusFilter !== 'all' && w.status !== statusFilter) return false;
-      const itemEventType: EventType = w.event_type === 'birthday' ? 'birthday' : 'wedding';
+      const itemEventType: EventType =
+        w.event_type === 'birthday'
+          ? 'birthday'
+          : w.event_type === 'christening'
+            ? 'christening'
+            : 'wedding';
       if (eventTypeFilter !== 'all' && itemEventType !== eventTypeFilter) return false;
       if (!q) return true;
       return (
@@ -282,6 +287,7 @@ export function AdminDashboardPage() {
             <option value="all">{t.admin.eventTypeAll}</option>
             <option value="wedding">{t.admin.eventTypeWedding}</option>
             <option value="birthday">{t.admin.eventTypeBirthday}</option>
+            <option value="christening">{t.admin.eventTypeChristening}</option>
           </select>
 
 
@@ -376,12 +382,16 @@ export function AdminDashboardPage() {
                           className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                             w.event_type === 'birthday'
                               ? 'bg-pink-50 text-pink-700 border border-pink-200'
-                              : 'bg-amber-50 text-amber-800 border border-amber-200'
+                              : w.event_type === 'christening'
+                                ? 'bg-sky-50 text-sky-700 border border-sky-200'
+                                : 'bg-amber-50 text-amber-800 border border-amber-200'
                           }`}
                         >
                           {w.event_type === 'birthday'
                             ? t.admin.eventTypeBirthday
-                            : t.admin.eventTypeWedding}
+                            : w.event_type === 'christening'
+                              ? t.admin.eventTypeChristening
+                              : t.admin.eventTypeWedding}
                         </span>
                       </div>
                       <p className="text-xs text-stone-500 truncate max-w-[220px]">

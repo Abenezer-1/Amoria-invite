@@ -27,6 +27,7 @@ export function LocationsSection({ form }: Props) {
 
   const eventType = watch('event_type');
   const isBirthday = eventType === 'birthday';
+  const isChristening = eventType === 'christening';
   const weddingDate = watch('wedding_date');
   const weddingStartTime = watch('wedding_start_time');
 
@@ -36,9 +37,13 @@ export function LocationsSection({ form }: Props) {
         ? fields.length === 0
           ? 'Birthday Celebration'
           : 'Dinner & Cake Cutting'
-        : fields.length === 0
-          ? 'Wedding Ceremony'
-          : 'Wedding Reception',
+        : isChristening
+          ? fields.length === 0
+            ? 'Church Baptism Ceremony'
+            : 'Christening Feast'
+          : fields.length === 0
+            ? 'Wedding Ceremony'
+            : 'Wedding Reception',
       venue_name: '',
       address: '',
       google_maps_url: '',
@@ -55,10 +60,18 @@ export function LocationsSection({ form }: Props) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-lg font-semibold text-stone-900">
-            {isBirthday ? t.wizard.birthdayLocationsTitle : t.wizard.locationsSectionTitle}
+            {isBirthday
+              ? t.wizard.birthdayLocationsTitle
+              : isChristening
+                ? t.wizard.christeningLocationsTitle
+                : t.wizard.locationsSectionTitle}
           </h3>
           <p className="text-sm text-stone-500">
-            {isBirthday ? t.wizard.birthdayLocationsDesc : t.wizard.locationsSectionDesc}
+            {isBirthday
+              ? t.wizard.birthdayLocationsDesc
+              : isChristening
+                ? t.wizard.christeningLocationsDesc
+                : t.wizard.locationsSectionDesc}
           </p>
         </div>
         <button
