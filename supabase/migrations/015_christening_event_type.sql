@@ -25,14 +25,14 @@ VALUES
     'Habesha Cross & Gold',
     'Sacred Ethiopian ivory, ceremonial crimson & burnished gold crafted for Christening (ክርስትና) and spiritual father celebrations.',
     'christening-habesha',
-    '{"primaryColor":"#b5892e","secondaryColor":"#8c2d2d","backgroundColor":"#fcfaf4","surfaceColor":"#ffffff","textColor":"#261b12","fontCombination":"ethiopian-royal","buttonStyle":"pill-gold","decorativeElements":"habesha-tilet","backgroundEffect":"champagne-shimmer","openingEffect":"curtain-reveal"}'::jsonb,
+    '{"primaryColor":"#b5892e","secondaryColor":"#8c2d2d","backgroundColor":"#fcfaf4","surfaceColor":"#ffffff","textColor":"#261b12","fontCombination":"ethiopian-royal","buttonStyle":"pill-gold","decorativeElements":"christian-cross","backgroundEffect":"champagne-shimmer","openingEffect":"sacred-cross"}'::jsonb,
     true
   ),
   (
     'Heavenly Sky & Pearl',
     'Soft celestial sky-ivory, gentle sapphire blue, and antique gold light for baby Christening invitations.',
     'christening-heavenly',
-    '{"primaryColor":"#3b6ea5","secondaryColor":"#c4a35a","backgroundColor":"#f5f9ff","surfaceColor":"#ffffff","textColor":"#172536","fontCombination":"royal-serif","buttonStyle":"soft-rounded","decorativeElements":"celestial-gold","backgroundEffect":"aurora-glow","openingEffect":"floral-gate"}'::jsonb,
+    '{"primaryColor":"#3b6ea5","secondaryColor":"#c4a35a","backgroundColor":"#f5f9ff","surfaceColor":"#ffffff","textColor":"#172536","fontCombination":"royal-serif","buttonStyle":"soft-rounded","decorativeElements":"christian-cross","backgroundEffect":"aurora-glow","openingEffect":"sacred-cross"}'::jsonb,
     true
   ),
   (

@@ -132,6 +132,71 @@ function ButterflyIcon({ size, color }: { size: number; color: string }) {
   );
 }
 
+function SacredCrossSvg({
+  primaryColor,
+  secondaryColor,
+}: {
+  primaryColor: string;
+  secondaryColor: string;
+}) {
+  return (
+    <svg viewBox="0 0 180 220" className="w-36 sm:w-44 h-auto drop-shadow-2xl" fill="none" aria-hidden="true">
+      {/* Radiant halo ring */}
+      <circle cx="90" cy="94" r="66" stroke={primaryColor} strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="4 5" />
+      <circle cx="90" cy="94" r="50" fill={primaryColor} fillOpacity="0.12" />
+      {/* Halo rays */}
+      <path
+        d="M90 12V28M90 160V176M14 94H30M150 94H166M36 40L48 52M132 136L144 148M144 40L132 52M48 136L36 148"
+        stroke="#f5dc93"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeOpacity="0.8"
+      />
+      {/* Ethiopian / Christian Ornate Cross */}
+      <path
+        d="M90 36V166M42 86H138"
+        stroke={primaryColor}
+        strokeWidth="10"
+        strokeLinecap="round"
+      />
+      <path
+        d="M90 36V166M42 86H138"
+        stroke="#fff3c4"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeOpacity="0.7"
+      />
+      {/* Cross terminal trefoils / finials */}
+      <circle cx="90" cy="34" r="8" fill={primaryColor} stroke="#fff3c4" strokeWidth="1.5" />
+      <circle cx="90" cy="168" r="8" fill={primaryColor} stroke="#fff3c4" strokeWidth="1.5" />
+      <circle cx="40" cy="86" r="8" fill={primaryColor} stroke="#fff3c4" strokeWidth="1.5" />
+      <circle cx="140" cy="86" r="8" fill={primaryColor} stroke="#fff3c4" strokeWidth="1.5" />
+      {/* Center diamond */}
+      <rect
+        x="78"
+        y="74"
+        width="24"
+        height="24"
+        transform="rotate(45 90 86)"
+        fill={secondaryColor}
+        stroke="#fff3c4"
+        strokeWidth="2"
+      />
+      {/* Peaceful dove & olive leaves beneath */}
+      <path
+        d="M52 190C64 180 76 182 86 192C74 198 62 198 52 190Z"
+        fill="#4a6b53"
+        fillOpacity="0.85"
+      />
+      <path
+        d="M128 190C116 180 104 182 94 192C106 198 118 198 128 190Z"
+        fill="#4a6b53"
+        fillOpacity="0.85"
+      />
+    </svg>
+  );
+}
+
 export function OpeningTransitionOverlay({
   effect,
   eventType,
@@ -330,6 +395,59 @@ export function OpeningTransitionOverlay({
             />
           </motion.span>
         ))}
+      </div>
+    );
+  }
+
+  if (effect === 'sacred-cross') {
+    return (
+      <div
+        className="pointer-events-none fixed inset-0 z-[60] flex items-center justify-center overflow-hidden"
+        aria-hidden="true"
+      >
+        {/* Parting sanctuary panels */}
+        <motion.div
+          initial={{ x: '0%' }}
+          animate={{ x: '-104%' }}
+          transition={{ duration: 1.45, delay: 0.25, ease: [0.76, 0, 0.24, 1] }}
+          onAnimationComplete={onComplete}
+          className="absolute inset-y-0 left-0 w-1/2 border-r-2"
+          style={{
+            background: isDark
+              ? `linear-gradient(135deg, ${theme.backgroundColor} 0%, ${theme.surfaceColor} 100%)`
+              : `linear-gradient(135deg, #fffdf8 0%, ${theme.backgroundColor} 100%)`,
+            borderColor: theme.primaryColor,
+          }}
+        />
+        <motion.div
+          initial={{ x: '0%' }}
+          animate={{ x: '104%' }}
+          transition={{ duration: 1.45, delay: 0.25, ease: [0.76, 0, 0.24, 1] }}
+          className="absolute inset-y-0 right-0 w-1/2 border-l-2"
+          style={{
+            background: isDark
+              ? `linear-gradient(225deg, ${theme.backgroundColor} 0%, ${theme.surfaceColor} 100%)`
+              : `linear-gradient(225deg, #fffdf8 0%, ${theme.backgroundColor} 100%)`,
+            borderColor: theme.primaryColor,
+          }}
+        />
+
+        {/* Radiant golden blessing glow + Ornate Ethiopian Cross */}
+        <motion.div
+          initial={{ scale: 0.72, opacity: 0 }}
+          animate={{ scale: [0.75, 1.08, 1.25], opacity: [0, 1, 0] }}
+          transition={{ duration: 1.55, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 flex items-center justify-center"
+        >
+          <div
+            className="absolute h-64 w-64 rounded-full blur-2xl"
+            style={{ background: `radial-gradient(circle, ${theme.primaryColor}55 0%, transparent 70%)` }}
+          />
+          <SacredCrossSvg
+            primaryColor={theme.primaryColor}
+            secondaryColor={theme.secondaryColor}
+          />
+        </motion.div>
       </div>
     );
   }

@@ -68,6 +68,7 @@ export const themeSettingsSchema = z.object({
     'habesha-tilet',
     'olive-wreath',
     'birthday-festive',
+    'christian-cross',
     'none',
   ]),
   backgroundEffect: z
@@ -91,6 +92,7 @@ export const themeSettingsSchema = z.object({
       'envelope-fold',
       'floral-gate',
       'butterfly-swarm',
+      'sacred-cross',
     ])
     .optional(),
 });
