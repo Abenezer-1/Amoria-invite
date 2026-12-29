@@ -4,10 +4,11 @@
 
 -- 1. Expand event_type CHECK constraints on weddings and invitation_applications
 ALTER TABLE public.weddings
+  DROP CONSTRAINT IF EXISTS weddings_event_type_chk,
   DROP CONSTRAINT IF EXISTS weddings_event_type_check;
 
 ALTER TABLE public.weddings
-  ADD CONSTRAINT weddings_event_type_check
+  ADD CONSTRAINT weddings_event_type_chk
   CHECK (event_type IN ('wedding', 'birthday', 'christening'));
 
 ALTER TABLE public.invitation_applications
