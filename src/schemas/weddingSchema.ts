@@ -93,6 +93,7 @@ export const themeSettingsSchema = z.object({
       'floral-gate',
       'butterfly-swarm',
       'sacred-cross',
+      'orthodox-church',
     ])
     .optional(),
 });

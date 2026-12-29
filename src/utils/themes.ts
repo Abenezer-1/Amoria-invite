@@ -517,6 +517,7 @@ export const OPENING_EFFECT_OPTIONS: {
   { value: 'floral-gate', label: 'Royal Garden Gates' },
   { value: 'butterfly-swarm', label: 'Butterfly Cascade' },
   { value: 'sacred-cross', label: 'Sacred Cross & Blessing' },
+  { value: 'orthodox-church', label: 'Orthodox Church Sanctuary' },
 ];
 
 export function resolveThemeSettings(

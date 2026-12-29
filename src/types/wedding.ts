@@ -66,7 +66,8 @@ export type OpeningEffect =
   | 'envelope-fold'
   | 'floral-gate'
   | 'butterfly-swarm'
-  | 'sacred-cross';
+  | 'sacred-cross'
+  | 'orthodox-church';
 
 export type PhotoCategory = 'cover' | 'groom' | 'bride' | 'couple' | 'gallery';
 
